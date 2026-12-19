@@ -1,0 +1,268 @@
+/* arosa */
+
+html[data-print='4'] {
+  --headline: FrauncesBook, Georgia, serif;
+  --ui: Funnel, sans-serif;
+  --bill: clamp(61px, 5.95vw, 98px);
+  --leading: 1.01;
+  --weight: 628;
+  --tracking: -0.032em;
+  --book: 'opsz' 66, 'SOFT' 86, 'WONK' 1;
+  --cap-size: 0.898;
+  --cap-kern: -0.026em;
+  --cap-weight: 624;
+  --cap-leading: 1.04;
+  --body-weight: 418;
+  --ui-weight: 548;
+  --ui-kern: -0.018em;
+  --story: 0.996;
+  --copy-measure: 48ch;
+}
+html[data-print]:not([data-print='0']) body#top :is(#layouts, .lower, .after) {
+  --reading: var(--ui);
+  --type: var(--ui);
+  font-family: var(--ui);
+  font-synthesis: none;
+}
+html[data-print]:not([data-print='0']) #top #layouts .hero h1 {
+  font-family: var(--headline);
+  font-size: calc(var(--bill) * var(--fit, 1));
+  font-weight: var(--weight);
+  line-height: var(--leading);
+  letter-spacing: var(--tracking);
+  font-variation-settings: var(--book);
+  color: #0a2040;
+  word-spacing: 0.008em;
+  text-transform: var(--case, none);
+  text-shadow: none;
+  font-kerning: normal;
+  font-feature-settings:
+    'liga' 1,
+    'kern' 1;
+}
+html[data-print]:not([data-print='0']) #top .hero h1 > :is(.first-line, .second-line) {
+  font: inherit;
+  letter-spacing: inherit;
+  word-spacing: inherit;
+  font-variation-settings: inherit;
+  color: inherit;
+  line-height: inherit;
+  padding: 0;
+  margin: 0 auto;
+}
+html[data-print]:not([data-print='0']) #top .hero h1 .second-line .unit:first-child {
+  margin: 0;
+}
+html[data-print]:not([data-print='0']) #top .hero h1 .second-line .unit:last-child:after {
+  display: none;
+  content: none;
+  animation: none;
+}
+html[data-print]:not([data-print='0']) #top .hero > p {
+  font: var(--body-weight) calc(clamp(18px, 1.32vw, 21px) * var(--story))/1.414 var(--ui);
+  color: #233955;
+  letter-spacing: var(--ui-kern);
+  text-wrap: balance;
+  max-width: min(96%, var(--copy-measure));
+  margin: clamp(23px, 1.98vw, 34px) auto clamp(22px, 1.86vw, 32px);
+}
+html[data-print]:not([data-print='0'])
+  #top
+  :is(
+    .nav,
+    .mainnav a,
+    .endnav a,
+    .buttons a,
+    .buttons button,
+    .navbutton,
+    .finish > a,
+    .finish > button,
+    .foot a,
+    .follow,
+    .meter,
+    .stops button,
+    .rate-tabs button
+  ) {
+  font-family: var(--ui);
+  font-weight: var(--ui-weight);
+  letter-spacing: var(--ui-kern);
+}
+html[data-print]:not([data-print='0']) #top .lower .after .lettering {
+  font-family: var(--headline);
+  font-style: normal;
+  font-weight: var(--cap-weight);
+  font-variation-settings: var(--book);
+  font-size: calc(var(--title) * var(--cap-size) * var(--shrink, 1));
+  line-height: var(--cap-leading);
+  letter-spacing: var(--cap-kern);
+  word-spacing: 0.025em;
+  color: #0b203e;
+  text-transform: var(--case, none);
+  text-wrap: nowrap;
+  font-kerning: normal;
+  text-shadow: none;
+}
+html[data-print]:not([data-print='0']) #top .lower .after .display em {
+  font: inherit;
+  letter-spacing: inherit;
+  font-variation-settings: inherit;
+  word-spacing: inherit;
+  line-height: inherit;
+  top: 0;
+  color: inherit;
+}
+html[data-print]:not([data-print='0']) #top #end .goal h2.lettering {
+  font-size: calc(var(--title) * var(--cap-size) * var(--shrink, 1));
+  letter-spacing: var(--cap-kern);
+  line-height: 1.11;
+}
+html[data-print]:not([data-print='0'])
+  #top
+  .after
+  :is(.copy, .cost-intro, .faq-answers p, .quote-intro, .quote-terms) {
+  font-family: var(--ui);
+  letter-spacing: var(--ui-kern);
+  font-weight: var(--body-weight);
+  font-size: calc(clamp(16px, 1.25vw, 20px) * var(--story));
+  line-height: 1.49;
+}
+html[data-print]:not([data-print='0']) #top .after .stops button {
+  font-size: clamp(20px, 2.12vw, 32px);
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+}
+html[data-print]:not([data-print='0']) #top .after .meter .reading output {
+  font-family: var(--ui);
+  font-weight: 620;
+  letter-spacing: -0.043em;
+  word-spacing: 0;
+  font-variant-numeric: lining-nums;
+}
+html[data-print]:not([data-print='0']) #top .after .faq-answers h3 {
+  font-family: var(--ui);
+  font-weight: 608;
+  letter-spacing: -0.027em;
+  line-height: 1.15;
+}
+html[data-print]:not([data-print='0']) #top .after .crossroad .direction-post .way button {
+  font-family: var(--ui);
+  font-weight: 605;
+  letter-spacing: -0.013em;
+  word-spacing: 0.008em;
+  font-size: max(14.4px, 5.09cqw);
+}
+/* Engadin. Set a single italic verb in the roman title. */
+/* Zürich. A quiet, light first line and a single blue punctuation mark. */
+/* Chamonix. The outline on the larger line echoes the double edge on the signposts. */
+html[data-print='4'] #top #layouts .hero h1 .first-line {
+  color: #0c2a57;
+  font-size: 1.135em;
+  font-weight: 719;
+  line-height: 1.008;
+  letter-spacing: -0.025em;
+}
+html[data-print='4'] #top #layouts .hero h1 .second-line {
+  color: #123b86;
+}
+html[data-print='4'] #top #layouts .hero h1 .second-line .unit:first-child {
+  font-weight: 624;
+  letter-spacing: -0.026em;
+  margin-right: 0.01em;
+}
+@media (min-width: 741px) {
+  html[data-print]:not([data-print='0']) #top .hero .with::before {
+    content: '\A';
+    white-space: pre;
+  }
+}
+h1 .arch {
+  display: none;
+}
+html[data-print]:not([data-print='0']) #top .hero .noun {
+  white-space: nowrap;
+}
+html[data-print='4'] #top #layouts h1 .first-line .unit {
+  visibility: hidden;
+}
+html[data-print='4'] #top #layouts .arch {
+  display: block;
+  overflow: visible;
+  position: absolute;
+  width: 6.6em;
+  height: 1.6em;
+  left: 50%;
+  top: -0.067em;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+html[data-print='4'] .arch text {
+  letter-spacing: -0.027em;
+  font-size: 100px;
+  word-spacing: 0.017em;
+  font-variation-settings: var(--book);
+  font-weight: 693;
+}
+html[data-print='4'] #top #end .goal .lettering {
+  color: #123b86;
+}
+html[data-print='4'] #top #end .goal .lettering em {
+  font-style: italic;
+}
+@media (max-width: 740px) {
+  html[data-print='4'] {
+    --bill: min(12.5vw, 75px);
+  }
+  html[data-print]:not([data-print='0']) #top .hero > p {
+    margin: 21px auto 25px;
+    max-width: min(97%, 43ch);
+    font-size: calc(clamp(16px, 4.38vw, 19px) * var(--story));
+    line-height: 1.415;
+  }
+  html[data-print]:not([data-print='0']) #top .after .stops button {
+    font-size: clamp(18px, 5.18vw, 25px);
+  }
+  html[data-print]:not([data-print='0']) #top .after .meter .reading output {
+    font-size: clamp(24px, 6.87vw, 38px);
+  }
+}
+
+/* rail */
+
+html[data-rail='pass'] #how {
+  isolation: auto;
+  z-index: auto;
+}
+html[data-rail='pass'] #how .valley {
+  mask-image: linear-gradient(#000 62%, rgba(0, 0, 0, 0.91) 75%, transparent 99.8%);
+}
+html[data-rail='pass'] #how .valley .rail-art {
+  filter: none;
+}
+
+/* cables */
+
+html[data-gondola='high'] .aerial #near,
+html[data-gondola='high'] .aerial #far {
+  will-change: auto;
+}
+@media (max-width: 1100px) {
+  .hp-main {
+    stroke-width: 2.37;
+  }
+  .hp-return {
+    stroke-width: 1.39;
+  }
+}
+@media (max-width: 740px) {
+  .hp-main {
+    stroke-width: 1.26;
+  }
+  .hp-return {
+    stroke-width: 0.76;
+    transform: translateY(-2.38px);
+  }
+  .hp-lining {
+    stroke-width: 4;
+    transform: translateY(-1.1px);
+  }
+}

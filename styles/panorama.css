@@ -1,0 +1,1750 @@
+/* panorama */
+/* The scenery is a single print running through the whole page. */
+body.land {
+  --deep: #0b2248;
+  --cool-blue: #154be4;
+  --dim: #32496a;
+  --inset: min(1024px, 73.5%);
+  background: #fff;
+}
+body.land main {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+.land .scenery {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  z-index: -3;
+  pointer-events: none;
+  user-select: none;
+}
+.land .pan-window {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.land .topography {
+  position: absolute;
+  top: var(--origin, 230px);
+  left: 0;
+  bottom: 0;
+  width: 100%;
+}
+.land .engraving,
+.land .weather {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: none;
+  width: 100%;
+  height: 100%;
+}
+.land .engraving {
+  display: block;
+  mask-image: linear-gradient(180deg, transparent, black 1.4%);
+  object-fit: fill;
+}
+.land .weather {
+  overflow: clip;
+}
+.land .weather i {
+  position: absolute;
+  display: block;
+  left: var(--x);
+  top: var(--y);
+  height: var(--wide);
+  width: var(--wide);
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 3px #103c7915;
+}
+.land .weather .breath {
+  position: absolute;
+  width: 31%;
+  height: 5.5%;
+  background: radial-gradient(ellipse, #ffffffde 0%, #ffffff90 33%, transparent 70%);
+  opacity: 0.55;
+  filter: blur(6px);
+}
+.land .weather .b1 {
+  left: -5%;
+  top: 23%;
+}
+.land .weather .b2 {
+  right: -2%;
+  top: 37%;
+}
+@keyframes frost {
+  0% {
+    translate: -4px -20px;
+    opacity: 0;
+  }
+  21% {
+    opacity: 0.9;
+  }
+  65% {
+    opacity: 0.65;
+    translate: 22px 24px;
+  }
+  100% {
+    opacity: 0;
+    translate: 17px 68px;
+  }
+}
+@keyframes sunlight {
+  0%,
+  100% {
+    opacity: 0.05;
+    scale: 0.32 1;
+    translate: -8px 1px;
+  }
+  50% {
+    opacity: 0.94;
+    scale: 1.25 1;
+    translate: 17px -2px;
+  }
+}
+@keyframes wind {
+  from {
+    transform: translate(-22%, 6%);
+    opacity: 0.32;
+  }
+  to {
+    transform: translate(22%, -6%);
+    opacity: 0.85;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .land .breath.b1 {
+    animation: wind 17s ease-in-out infinite alternate;
+  }
+  .land .breath.b2 {
+    animation: wind 13s -6s ease-in-out infinite alternate-reverse;
+  }
+}
+body.land .mountain.journey,
+body.land .after,
+body.land .lower {
+  background: transparent;
+}
+.land .facescape,
+.land .firledge,
+.land .after .maplines,
+.land .after .platform-end .highrange,
+body.land .after .route:after,
+body.land .after .peakview:before {
+  display: none;
+}
+.land .hero > p {
+  color: #364866;
+}
+.land .hero,
+.land .rail-info,
+.land .help-title,
+.land .finish,
+.land .foot,
+.land .goal,
+.land .stops,
+.land .rail-info > div:first-child {
+  position: relative;
+  isolation: isolate;
+}
+.land .after .tales p.copy,
+.land .after .cost-intro,
+.land .after .faq-answers p {
+  color: #2e4567;
+}
+.land .after .destination .stops [aria-pressed='false']:not(:hover) {
+  color: #3c557c;
+}
+.land .after .stops button span:before {
+  background: #b0c6e7;
+}
+.land .after .part .rate-tabs button[aria-pressed='false'],
+.land .after .meter small {
+  color: #3d5272;
+}
+.land .lower {
+  --box: var(--inset);
+}
+.land .after .route {
+  --bwidth: max(810px, 100vw);
+  padding-bottom: calc(var(--bwidth) * 0.252);
+}
+.land .after .route .rail-info {
+  padding-top: clamp(92px, 8.9vw, 152px);
+  grid-template-columns: 53fr 41fr;
+  gap: 6%;
+}
+.land .after .rail-info .lettering {
+  --title: min(5.38vw, 76px);
+}
+.land .after .rail-info .stops {
+  --r: clamp(68px, 5.15vw, 85px);
+}
+.land .after .rail-info [data-line] {
+  font-size: clamp(21px, 2.1vw, 32px);
+  gap: 20px;
+}
+.land .after .valley {
+  mask-image: linear-gradient(180deg, black 61%, #000e 70%, transparent 100%);
+  pointer-events: none;
+}
+.land .after .valley .rail-art {
+  filter: drop-shadow(0 5px 4px #16357916);
+}
+.land .after .goal .lettering,
+.land .hero h1,
+.land .after .lettering,
+.land .after .cost-intro,
+.land .after .faq-answers,
+.land .after .meter,
+.land .after .tales,
+.land .after .stops,
+.land .after .foot {
+  text-shadow: 0 0 4px #fff9;
+}
+.land .hero:before,
+.land .rail-info > div:first-child:before,
+.land .after .stops:after,
+.land .help-title:before,
+.land .after .goal:before,
+.land .after .aloft .foot:before,
+body.land .after .summit .faretools:after {
+  position: absolute;
+  z-index: -1;
+  content: '';
+  inset: -87px -72px;
+  pointer-events: none;
+  background: radial-gradient(ellipse, #fff 29%, #fffffff7 46%, #fff9 58%, transparent 73%);
+  box-shadow: none;
+  border-radius: 0;
+}
+.land .hero:before {
+  inset: 7% 18% -19%;
+  opacity: 0.76;
+}
+.land .after .rail-info > div:first-child:before {
+  inset: -39% -21% -39% -24%;
+  opacity: 0.94;
+}
+.land .after .stops:after {
+  inset: -48% -28%;
+  opacity: 0.95;
+}
+.land .after .summit {
+  padding-top: clamp(43px, 4.5vw, 88px);
+  padding-bottom: clamp(106px, 10vw, 164px);
+}
+body.land .after .summit .faretools {
+  width: min(47.7%, 502px);
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+}
+body.land .after .summit .faretools:after {
+  inset: -24% -25% -28% -28%;
+  background: radial-gradient(ellipse, #fff 31%, #fffffffc 43%, #ffffffc9 53%, transparent 72%);
+  display: block;
+}
+.land .after .peakview {
+  bottom: 0;
+}
+.land .after .peakview .flock {
+  top: -3%;
+  left: 54%;
+}
+.land .after .faretools .lettering {
+  --title: min(5.25vw, 78px);
+}
+.land .after .part .reading output {
+  font-size: calc(min(3vw, 40px) * var(--size));
+}
+.land .after .rate-note {
+  min-height: 30px;
+}
+.land .after .junction {
+  padding-top: clamp(25px, 3.5vw, 63px);
+  padding-bottom: clamp(74px, 7vw, 136px);
+}
+.land .after .crossroad {
+  gap: 7%;
+  grid-template-columns: 1fr 1fr;
+}
+.land .after .help-title:before {
+  inset: -28% -31% -29% -22%;
+  background: radial-gradient(ellipse, #fff 24%, #fffffff9 46%, #fff9 56%, transparent 74%);
+}
+.land .after .crossroad .help-title .lettering {
+  --title: min(5.2vw, 72px);
+}
+.land .after .crossroad .faq-answers {
+  margin-top: 31px;
+}
+.land .after .crossroad .faq-answers p {
+  max-width: 39ch;
+}
+.land .after .aloft .platform-end {
+  padding-top: clamp(72px, 6vw, 113px);
+  padding-bottom: max(30vw, 353px);
+}
+.land .after .aloft .goal:before {
+  inset: -43% -3% -67%;
+  background: radial-gradient(ellipse, #ffffffed 24%, #ffffffe6 41%, #fff7 59%, transparent 72%);
+}
+.land .after .aloft .foot {
+  width: fit-content;
+  max-width: 94%;
+  bottom: max(19.5vw, 225px);
+}
+.land .after .aloft .foot:before {
+  inset: -52px -105px;
+  background: radial-gradient(ellipse, #fff 25%, #fffffff2 46%, #fff8 61%, transparent 74%);
+}
+.land .after .aloft .flock {
+  top: 5%;
+  right: 15%;
+}
+.land .after .aloft .foot .follow,
+.land .after .foot .up {
+  color: #092450;
+}
+.land .after .aloft .platform-end .finish .cta {
+  text-shadow: none;
+}
+.land .after .itinerary .tracklet:nth-child(n + 3) {
+  opacity: 0.5;
+}
+.land .after .itinerary .tracklet:nth-child(n + 3) path {
+  stroke-width: 1.35;
+}
+.land .after .itinerary .tracklet:nth-child(n + 3) path:first-child {
+  stroke: #658bca;
+}
+.land .after .tracklet {
+  pointer-events: none;
+}
+.land .lift .aerial,
+.land .peakview .wire-art {
+  filter: drop-shadow(0 1px 1px #fff9);
+}
+.land .after .peakview .wire-art {
+  position: relative;
+}
+.land.bend .after .summit .faretools {
+  margin-left: auto;
+}
+.land.bend .after .summit .peakview .wire-art {
+  transform: scaleX(-1);
+}
+.land.bend .after .peakview .flock {
+  left: 34%;
+  top: 1%;
+}
+.land.bend .after .route .rail-info {
+  grid-template-columns: 52fr 42fr;
+}
+.land.bend .after .itinerary .tracklet:nth-child(n + 3) {
+  display: none;
+}
+.land.bend .after .aloft .platform-end {
+  padding-top: max(8vw, 108px);
+  padding-bottom: max(26vw, 285px);
+}
+.land.bend .after .aloft .foot {
+  bottom: max(15.6vw, 178px);
+}
+@media (min-width: 741px) and (max-width: 1040px) {
+  body.land {
+    --inset: 83%;
+  }
+  .land .after .route .rail-info {
+    grid-template-columns: 51fr 45fr;
+    gap: 4%;
+  }
+  .land .after .rail-info [data-line] {
+    gap: 15px;
+    font-size: clamp(19px, 2.4vw, 25px);
+  }
+  .land .after .stops button span:before {
+    width: calc(100% + 30px);
+  }
+  .land .after .crossroad .faq-answers {
+    margin-top: 23px;
+  }
+  .land .after .crossroad .faq-answers p {
+    font-size: 16px;
+  }
+  .land .after .route .rail-info .tales .copy {
+    font-size: 17px;
+  }
+  .land .after .pricepart .reading output {
+    font-size: 3.2vw;
+  }
+  .land .after .aloft .foot > div {
+    gap: 19px;
+  }
+}
+
+body.land .after .crossroad .direction-post {
+  --letter: #103b91;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 0.6vw, 10px);
+  padding: clamp(48px, 4.6vw, 68px) 0 clamp(55px, 5vw, 75px);
+  isolation: isolate;
+  container-type: inline-size;
+  margin: 0 auto;
+  width: 93%;
+  max-width: 418px;
+}
+.land .direction-post .staff,
+.land .direction-post .drift {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  overflow: visible;
+}
+.land .direction-post .staff {
+  width: 26.5%;
+  height: calc(100% - 9px);
+  top: 0;
+  z-index: -1;
+}
+.land .direction-post .drift {
+  bottom: -2.7%;
+  height: 19%;
+  width: 69%;
+  z-index: -1;
+}
+body.land .after .crossroad .direction-post .way {
+  position: relative;
+  width: 92%;
+  align-self: center;
+  transform-origin: 50% 50%;
+  filter: drop-shadow(0 2.5px 2.5px #12366d26);
+  background: transparent;
+}
+body.land .after .direction-post .way.rightway {
+  align-self: flex-end;
+}
+body.land .after .direction-post .way.leftway {
+  align-self: flex-start;
+}
+body.land .after .crossroad .direction-post .way button {
+  --paint: #f8fbff;
+  --brass: #acc7fb;
+  display: grid;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  background: transparent;
+  clip-path: none;
+  height: auto;
+  min-height: 44px;
+  aspect-ratio: 360/68;
+  padding: 0 9% 1.2% 0;
+  position: relative;
+  color: var(--letter);
+  font:
+    595 5.05cqw/1.05 DMS,
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.026em;
+  cursor: pointer;
+  transition:
+    color 0.23s,
+    transform 0.42s cubic-bezier(0.2, 0.78, 0.26, 1.27);
+  transform-origin: 48% 50%;
+  white-space: nowrap;
+  border: none;
+}
+body.land .after .crossroad .direction-post .way.leftway button {
+  padding: 0 0 1.2% 9%;
+}
+body.land .after .crossroad .direction-post .way button:before {
+  display: none;
+}
+body.land .after .crossroad .direction-post .way button:focus-visible {
+  outline: 3px solid #0f49e8;
+  outline-offset: 4px;
+  box-shadow: none;
+}
+body.land .after .crossroad .direction-post .way button span {
+  position: relative;
+  z-index: 1;
+}
+.land .plate {
+  inset: 0;
+  position: absolute;
+  overflow: visible;
+  width: 100%;
+  height: 100%;
+  transition: color 0.15s;
+}
+.land .plate path {
+  transition:
+    fill 0.24s,
+    stroke 0.24s;
+}
+.land .leftway .plate {
+  transform: scaleX(-1);
+}
+body.land .after .crossroad .direction-post .way button[aria-pressed='true'] {
+  --paint: #124fe0;
+  color: white;
+}
+body.land .after .crossroad .post-1 {
+  max-width: 386px;
+  gap: 6px;
+  padding-top: clamp(53px, 5vw, 73px);
+}
+body.land .after .crossroad .post-1 .way {
+  align-self: center;
+  width: 94%;
+}
+body.land .after .crossroad .post-1 .way button {
+  --paint: #18439f;
+  color: #fff;
+  font: 550 5.15cqw/1 Space;
+  letter-spacing: -0.04em;
+}
+body.land .after .crossroad .post-1 .way button[aria-pressed='true'] {
+  color: #0e47cb;
+  --paint: #ffffff;
+  transform: translateX(4%);
+}
+body.land .after .crossroad .post-2 .way {
+  width: 95%;
+}
+body.land .after .crossroad .post-2 .way button {
+  --paint: #f7fbff;
+  color: #143675;
+  font: 400 5.47cqw/1 SerifI;
+  letter-spacing: -0.018em;
+}
+body.land .after .crossroad .post-2 .way button[aria-pressed='true'] {
+  --paint: #193d8a;
+  color: white;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  body.land .after .crossroad .direction-post .way button:hover {
+    transform: translateX(3.2%) rotate(0.9deg);
+  }
+  body.land .after .crossroad .direction-post .leftway button:hover {
+    transform: translateX(-3.2%) rotate(-1deg);
+  }
+  body.land .after .crossroad .direction-post .way button[aria-pressed='false']:hover {
+    --paint: #e3f0ff;
+    color: #124fcf;
+  }
+  body.land .after .crossroad .post-1 .way button[aria-pressed='false']:hover {
+    --paint: #1159e4;
+    color: #fff;
+  }
+}
+@media (min-width: 741px) and (max-width: 930px) {
+  body.land .after .crossroad .direction-post {
+    width: 99%;
+    gap: 6px;
+  }
+  body.land .after .crossroad .direction-post .way button {
+    font-size: max(15px, 5.05cqw);
+  }
+}
+@media (max-width: 740px) {
+  body.land .after .crossroad .direction-post {
+    max-width: 277px;
+    padding: 45px 0 47px;
+    width: 89%;
+    gap: 5px;
+    margin: 0 auto 35px;
+  }
+  body.land .after .crossroad .post-1 {
+    padding-top: 49px;
+  }
+  body.land .after .crossroad .direction-post .way button {
+    font-size: max(14px, 5.35cqw);
+  }
+  body.land .after .crossroad .post-2 .way button {
+    font-size: max(14.5px, 5.68cqw);
+  }
+  body.land .after .direction-post .drift {
+    bottom: -1%;
+  }
+}
+
+@media (max-width: 740px) {
+  body.land {
+    --inset: min(495px, 86vw);
+  }
+  .land .scenery {
+    overflow: visible;
+  }
+  .land .pan-window {
+    position: sticky;
+    top: 0;
+    bottom: auto;
+    height: 100vh;
+    height: 100dvh;
+    overflow: clip;
+  }
+  .land .topography {
+    bottom: auto;
+    width: 112%;
+    left: -6%;
+    height: max(166svh, 317vw);
+    will-change: transform;
+  }
+  body.land .hero:before {
+    inset: 12% -8% -23%;
+    opacity: 1;
+  }
+  .land .hero > p {
+    text-shadow: 0 0 7px white;
+  }
+  body.land .after .route {
+    --bwidth: max(660px, 100vw);
+    padding-bottom: calc(var(--bwidth) * 0.31);
+  }
+  body.land .after .route .rail-info {
+    display: flex;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0;
+    padding-top: 85px;
+  }
+  .land .after .route .rail-info .lettering {
+    --title: min(10.1vw, 59px);
+  }
+  .land .after .route .rail-info .tales .copy {
+    font-size: 16px;
+    line-height: 1.48;
+    max-width: 38ch;
+  }
+  .land .after .route .rail-info .stops {
+    margin-top: 21px;
+    --r: 56px;
+    width: 100%;
+  }
+  .land .after .route .rail-info [data-line] {
+    font-size: clamp(18.5px, 5.25vw, 25px);
+    gap: 16px;
+  }
+  .land .after .route .rail-info > div:before,
+  .land .after .stops:after {
+    opacity: 1;
+  }
+  .land .after .route .rail-info > div:first-child:before {
+    inset: -46% -43% -55% -39%;
+    background: radial-gradient(ellipse, white 32%, #fffffff7 48%, transparent 72%);
+  }
+  .land .after .stops:after {
+    inset: -58% -40%;
+    background: radial-gradient(ellipse, white 32%, #fffffff3 45%, transparent 70%);
+  }
+  .land .after .route .stops button span:before {
+    width: calc(100% + 30px);
+  }
+  .land .after .part .shell {
+    width: min(514px, 86vw);
+  }
+  .land .after .summit {
+    padding: 38px 0 max(62vw, 230px);
+  }
+  body.land .after .summit .faretools {
+    width: 100%;
+    margin: 0 auto;
+  }
+  .land .after .summit .faretools .lettering,
+  .land .after .crossroad .help-title .lettering {
+    --title: min(10.2vw, 61px);
+  }
+  body.land .after .summit .faretools:after {
+    inset: -30% -38% -31%;
+    background: radial-gradient(ellipse, #fff 27%, #fffffffc 44%, #ffffffcf 54%, transparent 74%);
+  }
+  .land .after .part .reading output {
+    font-size: min(7.55vw, 36px);
+  }
+  .land .after .peakview {
+    bottom: -21px;
+  }
+  .land .after .peakview .flock {
+    left: 48%;
+    top: 14%;
+  }
+  .land.bend .after .summit .peakview {
+    right: auto;
+    left: -8%;
+  }
+  .land.bend .after .peakview .flock {
+    left: 39%;
+    top: 12%;
+  }
+  .land .after .junction {
+    padding: 50px 0 63px;
+  }
+  .land .after .junction .crossroad {
+    display: flex;
+    gap: 0;
+    flex-direction: column;
+  }
+  .land .after .junction .faq-answers {
+    margin-top: 19px;
+  }
+  .land .after .junction .faq-answers article h3 {
+    font-size: clamp(20px, 5.6vw, 25px);
+  }
+  .land .after .junction .faq-answers article p {
+    font-size: 16px;
+    max-width: 38ch;
+    line-height: 1.46;
+  }
+  .land .after .junction .help-title:before {
+    inset: -32% -43% -38%;
+    background: radial-gradient(ellipse, #fff 31%, #fffffff9 44%, #ffffffdd 55%, transparent 72%);
+  }
+  body.land .after .aloft .platform-end {
+    padding-top: 55px;
+    padding-bottom: max(94vw, 372px);
+  }
+  body.land .after .aloft .platform-end .goal .lettering {
+    --title: min(10.35vw, 60px);
+  }
+  body.land .after .aloft .platform-end .goal .finish {
+    padding-inline: 0;
+  }
+  .land .after .aloft .platform-end .goal:before {
+    inset: -74% -40% -72%;
+    background: radial-gradient(ellipse, #fff 29%, #fffffff6 46%, transparent 73%);
+  }
+  body.land .after .aloft .foot {
+    bottom: max(59vw, 235px);
+    gap: 14px;
+    width: 86vw;
+  }
+  body.land .after .aloft .foot:before {
+    inset: -86px -49%;
+    background: radial-gradient(ellipse, white 19%, #fffffff2 46%, transparent 71%);
+  }
+  body.land .after .aloft .flock {
+    top: 1%;
+    left: 77%;
+    width: 15%;
+  }
+  body.land .after .itinerary .tracklet:nth-child(n + 3) {
+    display: none;
+  }
+  .land .after .aloft .foot > div {
+    gap: 15px;
+  }
+}
+@media (max-width: 365px) {
+  body.land .after .part .shell {
+    width: 88vw;
+  }
+  .land .after .part .goal .finish {
+    gap: 13px;
+  }
+  body.land .after .platform-end .goal .finish .cta {
+    padding-inline: 13px;
+    gap: 7px;
+  }
+  body.land .after .aloft .foot > div {
+    gap: 10px;
+  }
+  .land .after .summit .rate-tabs {
+    gap: 19px;
+  }
+  .land .after .summit .rate-tabs button {
+    font-size: 15px;
+  }
+}
+
+/* Leave the print visible through the bridge arches and around the sign. */
+body.land .after .route .valley {
+  z-index: 2;
+  mask-image: radial-gradient(ellipse 92% 64% at 48% 30%, black 48%, #000f 57%, #000c 73%, transparent);
+  pointer-events: none;
+}
+.land .overlook {
+  position: absolute;
+  left: 0;
+  bottom: -5%;
+  width: 100%;
+  height: 37%;
+  z-index: 2;
+  mask-image: linear-gradient(90deg, transparent, #000 26%, #000 73%, transparent 100%);
+  opacity: 0.82;
+}
+.land .after .route .rail-info > div:first-child,
+body.land .after .route .rail-info > .stops {
+  isolation: auto;
+  z-index: auto;
+}
+body.land .after .summit .peakview {
+  z-index: 4;
+  pointer-events: none;
+}
+body.land .after .summit .peakview .flock {
+  left: 56%;
+  top: -1%;
+}
+body.land.bend .after .summit .peakview .flock {
+  left: 32%;
+  top: -10%;
+}
+body.land .after .summit .peakview .wire-art {
+  filter: drop-shadow(0 1px 2px #fffc);
+}
+body.land .after .summit .faretools:after {
+  inset: -32% -26% -30% -33%;
+  background: radial-gradient(ellipse, #fff 33%, #fffffffc 43%, #ffffffca 52%, transparent 72%);
+}
+body.land.bend .after .summit .faretools:after {
+  inset: -30% -33% -33% -28%;
+}
+body.land .after .junction .help-title:before {
+  inset: -37% -34% -39% -28%;
+  background: radial-gradient(ellipse, #fff 27%, #fffffff9 44%, #fffa 57%, transparent 71%);
+}
+body.land .direction-post {
+  z-index: 3;
+}
+.land .direction-post:before {
+  content: '';
+  position: absolute;
+  z-index: -3;
+  inset: -19% -30%;
+  background: radial-gradient(ellipse, #fff 11%, #ffffff9e 37%, transparent 71%);
+  pointer-events: none;
+  opacity: 0.84;
+}
+.land .direction-post .drift {
+  width: 60%;
+}
+.land.bend .after .junction .help-title:before {
+  inset: -43% -38% -47% -40%;
+}
+.land .help-title .supportlink {
+  position: relative;
+}
+.land .help-title .supportlink:before {
+  content: '';
+  position: absolute;
+  inset: -23px -38px;
+  z-index: -1;
+  background: radial-gradient(ellipse, #fff, transparent 70%);
+  pointer-events: none;
+}
+body.land .after .aloft .foot {
+  white-space: nowrap;
+}
+body.land .after .aloft .foot a {
+  white-space: nowrap;
+}
+body.land .after .aloft .foot > div {
+  white-space: nowrap;
+}
+body.land .after .aloft .foot:before {
+  inset: -39px -112px;
+}
+body.land .peakview .wire-art,
+body.land .lift .aerial {
+  filter: drop-shadow(0 1px 2px #ffffffca);
+}
+body.land .after .rail-info .stops:after {
+  background: radial-gradient(ellipse, #fff 30%, #fffffff7 44%, #fffd 51%, transparent 71%);
+}
+body.land .after .tracklet:first-child path:first-child,
+body.land .after .tracklet:nth-child(2) path:first-child {
+  stroke: #698cd0;
+}
+@media (min-width: 741px) {
+  body.land .after .route .rail-info .tales {
+    padding-right: 6px;
+  }
+}
+@media (min-width: 741px) and (max-width: 1100px) {
+  body.land .after .summit .peakview {
+    z-index: 3;
+    left: 50%;
+    width: 100%;
+  }
+  body.land .after .summit .peakview .wire-art {
+    transform: translateX(4%);
+  }
+  body.land.bend .after .summit .peakview .wire-art {
+    transform: translateX(-4%) scaleX(-1);
+  }
+  body.land .after .summit .faretools:after,
+  body.land.bend .after .summit .faretools:after {
+    inset: -32% -36%;
+  }
+  body.land .after .junction .help-title:before,
+  body.land.bend .after .junction .help-title:before {
+    inset: -48% -38% -41% -43%;
+  }
+  body.land .after .aloft .foot > div {
+    gap: 16px;
+    flex-wrap: nowrap;
+  }
+  body.land .after .aloft .foot {
+    gap: 23px;
+  }
+  body.land .after .rail-info .stops:after {
+    inset: -60% -39%;
+  }
+  body.land .after .rail-info > div:first-child:before {
+    inset: -46% -38% -40% -35%;
+  }
+  body.land .after .route .rail-info .lettering {
+    --title: 5.65vw;
+  }
+}
+@media (max-width: 740px) {
+  body.land .hero:before {
+    inset: 6% -2% -11%;
+    z-index: -1;
+  }
+  body.land .after .summit .faretools:after,
+  body.land.bend .after .summit .faretools:after {
+    inset: -34% -38% -26%;
+    background: radial-gradient(ellipse, #fff 28%, #fffffff7 44%, #fffe 53%, transparent 71%);
+  }
+  body.land .after .summit .peakview .flock {
+    left: 53%;
+    top: 13%;
+  }
+  body.land.bend .after .summit .peakview .flock {
+    left: 37%;
+    top: 9%;
+  }
+  body.land .after .junction .help-title:before,
+  body.land.bend .after .junction .help-title:before {
+    inset: -27% -48% -39%;
+  }
+  body.land .after .aloft .foot:before {
+    inset: -45px -113px;
+    background: radial-gradient(ellipse, #fff 22%, #fffffff7 43%, #fffc 54%, transparent 72%);
+  }
+  body.land .after .aloft .platform-end .goal:before {
+    inset: -63% -40% -48%;
+  }
+  body.land.bend .after .aloft .platform-end {
+    padding-top: 55px;
+    padding-bottom: max(100vw, 389px);
+  }
+  body.land.bend .after .aloft .foot {
+    bottom: max(66vw, 257px);
+  }
+  body.land .after .route .rail-info > div:first-child:before {
+    inset: -34% -33% -39% -33%;
+    opacity: 1;
+  }
+  body.land .after .route .rail-info .stops:after {
+    inset: -39% -32% -47%;
+    opacity: 1;
+  }
+  body.land .after .aloft .foot > div {
+    gap: 14px;
+  }
+  body.land .after .aloft .foot .up {
+    gap: 3px;
+  }
+}
+@media (max-width: 371px) {
+  body.land .after .aloft .foot > div {
+    gap: 10px;
+  }
+  body.land .after .aloft .foot .up {
+    gap: 2px;
+  }
+}
+@media (min-width: 741px) {
+  body.land .after .summit .peakview .wire-art {
+    transform: translateX(3.35%);
+  }
+  body.land.bend .after .summit .peakview .wire-art {
+    transform: translateX(-3.35%) scaleX(-1);
+  }
+  .land .after .route .valley .rail-art {
+    filter: drop-shadow(0 2px 3px #17377d29);
+  }
+}
+@media (max-width: 740px) {
+  .land .after .part .help-title {
+    z-index: 1;
+  }
+  body.land .after .junction .help-title:before {
+    inset: -27% -41% -35%;
+  }
+}
+
+/* typography */
+/* The camera travels between the far pass, the railway and two foreground slopes. */
+body.descent main {
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+}
+.descent .scenery {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+.descent .scenery .pan-window {
+  position: sticky;
+  inset: 0 auto auto;
+  height: 100vh;
+  height: 100dvh;
+  width: 100%;
+  overflow: hidden;
+  isolation: isolate;
+}
+.descent .scenery .pan-window .topography {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: var(--span-height, 3400px);
+  will-change: transform;
+  transform-origin: 50% 0;
+}
+.descent .topography .engraving {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+.descent .relief {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.descent .weather {
+  z-index: 1;
+}
+.descent .relief .wind {
+  position: absolute;
+  width: 56%;
+  height: 19%;
+  filter: blur(9px);
+  background: radial-gradient(ellipse, #fff 8%, #fff8 42%, #fff0 68%);
+  opacity: 0.68;
+  will-change: transform;
+}
+.descent .relief .brume-a {
+  left: -20%;
+  top: 58%;
+}
+.descent .relief .brume-b {
+  right: -23%;
+  top: 79%;
+}
+.descent .relief .brume-c {
+  left: -26%;
+  top: 14%;
+  opacity: 0.47;
+}
+.descent .relief .brume-d {
+  right: -22%;
+  top: 34%;
+  opacity: 0.29;
+}
+.descent .scenery .snow-air {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: clip;
+  pointer-events: none;
+}
+.descent .snow-air i {
+  display: block;
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0;
+  box-shadow: 0 0 2px #fff9;
+}
+@keyframes flake-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(-6px, -68px, 0);
+  }
+  24% {
+    opacity: 0.84;
+  }
+  66% {
+    opacity: 0.67;
+    transform: translate3d(27px, 34px, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(9px, 105px, 0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .descent .snow-air i {
+    animation: flake-fall var(--fall) var(--at) linear infinite;
+  }
+}
+.descent .first-land .flock {
+  opacity: 0.85;
+}
+body.descent .after .route .valley {
+  will-change: transform;
+  transform: translate3d(-50%, var(--bridge-pan, 0px), 0);
+  z-index: 2;
+}
+.descent .valley .overlook {
+  transform: translate3d(var(--bridge-drift, 0), var(--mist-pan, 0), 0);
+}
+.descent .after .valley .rail-art {
+  overflow: visible;
+}
+.descent .after .peakview .mount-rig {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+  transform-origin: 68% 74%;
+  transform: translate3d(0, var(--lift-pan, 0px), 0);
+}
+body.descent .after .summit .peakview .wire-art {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  transform: translateX(4%);
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  filter: none;
+}
+body.descent .after .summit .peakview {
+  overflow: visible;
+  pointer-events: none;
+  width: 100%;
+  max-width: none;
+  left: 50%;
+  aspect-ratio: 1600/604;
+}
+.descent .mount-rig:before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  left: 45%;
+  right: 8%;
+  top: 13%;
+  bottom: 19%;
+  background: radial-gradient(ellipse at 45% 58%, #fff9, transparent 66%);
+}
+.descent .mount-rig .terrace,
+.descent .post-meadow,
+.descent .approach,
+.descent .far-edge {
+  pointer-events: none;
+  user-select: none;
+  display: block;
+  position: absolute;
+  max-width: none;
+  height: auto;
+  -webkit-user-drag: none;
+}
+.descent .mount-rig .terrace {
+  right: -3%;
+  width: 74%;
+  bottom: 9.3%;
+  mask-image:
+    linear-gradient(0deg, transparent 0%, #0007 8%, #000 19%, #000 88%, transparent 100%),
+    linear-gradient(90deg, transparent 4%, #000 25%);
+  mask-composite: intersect;
+  object-fit: contain;
+}
+.descent .post-meadow {
+  left: 50%;
+  width: 79vw;
+  transform: translateX(-50%);
+  bottom: calc(15px - 6.65vw);
+  z-index: -3;
+  mask-image:
+    linear-gradient(0deg, transparent, #0005 10%, black 22%, black 83%, transparent),
+    linear-gradient(-90deg, transparent 5%, #0009 25%, black 39%);
+  mask-composite: intersect;
+}
+body.descent .direction-post .drift {
+  display: none;
+}
+body.descent .direction-post .staff {
+  width: 24.3%;
+  height: calc(100% - 5px);
+}
+body.descent .direction-post .snow-contact {
+  width: 65%;
+  height: 15%;
+  position: absolute;
+  left: 50%;
+  bottom: -5%;
+  transform: translateX(-49%);
+  pointer-events: none;
+  z-index: 1;
+  overflow: visible;
+}
+body.descent .direction-post:before {
+  inset: -14% -19% -13%;
+  z-index: -4;
+  background: radial-gradient(ellipse, #fff 20%, #fffc 40%, transparent 71%);
+  opacity: 1;
+}
+body.descent .after .crossroad .direction-post .way {
+  filter: drop-shadow(0 2px 1px #0c437224);
+}
+body.descent .after .crossroad .direction-post .way button {
+  --paint: #f7fbff;
+  --letter: #103870;
+  letter-spacing: -0.026em;
+  font-weight: 595;
+}
+body.descent .after .crossroad .direction-post .way button[aria-pressed='true'] {
+  --paint: #164dce;
+}
+body.descent .after .crossroad .direction-post .way button .plate {
+  color: inherit;
+}
+body.descent .direction-post {
+  will-change: transform;
+  transform: translate3d(0, var(--post-pan, 0), 0);
+}
+body.descent .after .crossroad .help-title {
+  z-index: 4;
+}
+body.descent .after .summit .faretools:after {
+  background: radial-gradient(ellipse, #fff 33%, #fffffff7 45%, #fffb 53%, transparent 72%);
+}
+body.descent .after .summit .faretools {
+  isolation: isolate;
+}
+body.descent .after .itinerary .tracklet:nth-child(n + 3) {
+  display: none;
+}
+body.descent .after .aloft .platform-end {
+  padding-top: clamp(64px, 5vw, 100px);
+  padding-bottom: clamp(357px, 30vw, 540px);
+  isolation: isolate;
+}
+body.descent .after .aloft .platform-end .flock {
+  top: 7%;
+  right: 16%;
+  width: 9%;
+  opacity: 0.7;
+}
+body.descent .after .aloft .foot {
+  bottom: clamp(227px, 19.9vw, 396px);
+}
+body.descent .after .aloft .foot:before {
+  inset: -50px -106px;
+  background: radial-gradient(ellipse, #fffffff7 33%, #ffffffe8 43%, transparent 71%);
+}
+.descent .far-edge {
+  right: -7%;
+  width: 83%;
+  bottom: -3.4vw;
+  mask-image:
+    linear-gradient(90deg, transparent 11%, #0009 68%, #000 89%), linear-gradient(0deg, black 72%, transparent);
+  mask-composite: intersect;
+  z-index: -1;
+  will-change: transform;
+}
+.descent .approach {
+  width: 76%;
+  height: auto;
+  opacity: 0.92;
+  left: -7%;
+  bottom: -2vw;
+  mask-image:
+    linear-gradient(90deg, #000 0%, #000b 18%, transparent 48%),
+    linear-gradient(0deg, #000 62%, transparent 100%);
+  mask-composite: intersect;
+  z-index: -1;
+  will-change: transform;
+}
+.descent .after .goal {
+  position: relative;
+}
+body.descent .after .aloft .goal:before {
+  inset: -60% -11% -82%;
+  background: radial-gradient(ellipse, #fff 19%, #fffe 34%, #fff8 50%, transparent 72%);
+}
+body.descent .after .pricepart {
+  transition: none;
+}
+body.descent .after .stops button[aria-pressed='true'] {
+  text-shadow: 0 0 7px white;
+}
+body.descent .after .lift-haze {
+  position: absolute;
+  inset: 58% -17% -1% 44%;
+  background: radial-gradient(ellipse, #fff8 12%, transparent 69%);
+  pointer-events: none;
+  will-change: transform;
+}
+body.descent .after .peakview .flock {
+  top: -3%;
+  left: 55%;
+}
+body.descent .after .crossroad .faq-answers article[hidden] {
+  opacity: 0 !important;
+}
+@media (min-width: 741px) and (max-width: 1050px) {
+  .descent .post-meadow {
+    width: 90vw;
+    bottom: calc(8px - 7vw);
+  }
+  body.descent .after .summit .peakview .wire-art {
+    transform: translateX(5%);
+  }
+  .descent .mount-rig .terrace {
+    bottom: 9%;
+  }
+  body.descent .after .summit {
+    padding-bottom: clamp(108px, 12vw, 137px);
+  }
+}
+@media (max-width: 740px) {
+  .descent .scenery .pan-window .topography {
+    width: 110%;
+    left: -5%;
+  }
+  body.descent .after .summit .peakview {
+    left: auto;
+    right: -8%;
+    width: 183%;
+    bottom: -8px;
+  }
+  body.descent .after .summit .peakview .wire-art {
+    transform: translateX(1%);
+  }
+  body.descent .after .peakview .flock {
+    left: 57%;
+    top: 11%;
+  }
+  .descent .mount-rig .terrace {
+    width: 70%;
+    right: 2%;
+    bottom: 9.4%;
+    mask-image: linear-gradient(0deg, transparent, black 21%, black 82%, transparent);
+  }
+  body.descent .after .summit {
+    padding-bottom: max(63vw, 244px);
+  }
+  .descent .post-meadow {
+    width: 129vw;
+    bottom: calc(9px - 10.75vw);
+    left: 50%;
+    mask-image: linear-gradient(0deg, transparent 1%, black 21%, black 85%, transparent);
+  }
+  body.descent .direction-post .staff {
+    height: calc(100% - 7px);
+  }
+  body.descent .direction-post .snow-contact {
+    bottom: -4%;
+  }
+  body.descent .after .aloft .platform-end {
+    padding: 30px 0 max(82vw, 305px);
+  }
+  body.descent .after .aloft .foot {
+    bottom: max(53vw, 183px);
+  }
+  body.descent .after .aloft .platform-end .flock {
+    top: -6%;
+    left: 72%;
+    width: 14%;
+  }
+  body.descent .after .aloft .foot:before {
+    inset: -34px -104px;
+  }
+  body.descent .after .goal .finish {
+    margin-top: 23px;
+  }
+  body.descent .after .junction .crossroad .direction-post {
+    margin-bottom: 54px;
+  }
+  .descent .far-edge {
+    width: 120%;
+    right: -9%;
+    bottom: -3.1vw;
+  }
+  .descent .approach {
+    width: 132%;
+    left: -13%;
+    bottom: -4vw;
+  }
+  body.descent .after .summit .faretools:after {
+    inset: -27% -39% -26% -47%;
+  }
+  body.descent .after .route .rail-info > div:first-child:before {
+    inset: -45% -41% -31% -41%;
+  }
+}
+@media (min-width: 1850px) {
+  .descent .post-meadow {
+    width: 84vw;
+    bottom: calc(13px - 7vw);
+  }
+  body.descent .after .summit {
+    padding-bottom: 12vw;
+  }
+  .descent .far-edge {
+    width: 70%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .descent .scenery .snow-air,
+  .descent .relief {
+    display: none;
+  }
+}
+
+/* The original cut is the user's Space Grotesk and DM Serif Display pairing. */
+.descent .hero h1 .unit {
+  position: relative;
+}
+.descent :is(.hero h1, .lettering) {
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+}
+.descent .hero .second-line .unit:last-child {
+  isolation: isolate;
+}
+html[data-cut='1'] .descent .mountain.journey,
+html[data-cut='1'] .descent .after {
+  --face: Stack, sans-serif;
+  --bface: Ink, serif;
+  --reading: Hanken, sans-serif;
+  --major: 525;
+  --minor: 433;
+  --size: 0.956;
+  --kern: -0.065em;
+  --flow: -0.057em;
+  --depth: 1.01;
+  --y: 0.051em;
+  --italic: 1.16em;
+  --optic: 'opsz' 62;
+}
+html[data-cut='1'] .descent .mountain.journey {
+  --depth: 0.998;
+  --italic: 1.195em;
+  --y: 0.075em;
+}
+html[data-cut='1'] .descent .hero h1 .first-line {
+  word-spacing: -0.018em;
+}
+html[data-cut='1'] .descent .hero p {
+  font-weight: 475;
+  margin-top: 28px;
+  max-width: 48ch;
+}
+html[data-cut='1'] .descent .hero h1 .second-line .unit:last-child:after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  left: 1%;
+  right: 5%;
+  height: 0.2em;
+  bottom: 0.012em;
+  z-index: -1;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 22' preserveAspectRatio='none'%3E%3Cpath d='M1 19Q169 -3 352 5Q444 8 499 16Q430 12 345 9Q213 5 66 17Z' fill='%23154fec' fill-opacity='.63'/%3E%3Cpath d='M47 20Q140 12 231 11Q86 19 48 22Z' fill='%23154fec'/%3E%3C/svg%3E")
+    50%/100% 100% no-repeat;
+  transform: rotate(-0.8deg);
+}
+html[data-cut='1'] .descent .lower .after .display {
+  letter-spacing: var(--kern);
+  word-spacing: -0.01em;
+  line-height: 0.995;
+}
+html[data-cut='1'] .descent .lower .display em {
+  line-height: 0.92;
+  top: 0.05em;
+  letter-spacing: var(--flow);
+  word-spacing: 0.008em;
+}
+html[data-cut='1'] .descent .after .destination .stops button {
+  font-family: Stack, sans-serif;
+  font-weight: 470;
+  letter-spacing: -0.037em;
+}
+html[data-cut='1'] body.descent .after .crossroad .direction-post .way button {
+  font-family: Stack, sans-serif;
+  font-weight: 510;
+  letter-spacing: -0.039em;
+  font-size: max(14.4px, 5.02cqw);
+}
+html[data-cut='1'] body.descent .after .meter .reading output {
+  font-family: Stack, sans-serif;
+  letter-spacing: -0.064em;
+}
+html[data-cut='1'] body.descent .after .faq-answers h3 {
+  font-family: Stack, sans-serif;
+  letter-spacing: -0.046em;
+  font-weight: 480;
+}
+html[data-cut='1'] body.descent .after .crossroad .faq-answers {
+  margin-top: 36px;
+}
+html[data-cut='1'] body.descent .after .summit .cost-intro {
+  margin-top: 26px;
+}
+/* Heritage uses small-cap titles and old-style serif display lettering. */
+/* The condensed poster face uses Archivo's width axis and its drawn italic companion. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-cut='1'] .descent .hero h1 .second-line .unit:last-child:after {
+    animation: flourish 820ms 700ms cubic-bezier(0.36, 0.13, 0.21, 0.93) both;
+  }
+  html:is([data-cut='2'], [data-cut='3']) .descent .hero h1 .first-line:before,
+  html:is([data-cut='2'], [data-cut='3']) .descent .hero h1 .first-line:after {
+    animation: ornament 940ms 254ms cubic-bezier(0.26, 0.11, 0.23, 1) both;
+  }
+}
+@keyframes ornament {
+  from {
+    scale: 0.07 1;
+    opacity: 0;
+  }
+  to {
+    scale: 1 1;
+    opacity: 1;
+  }
+}
+html.still .descent .hero h1 .second-line .unit:last-child:after,
+html.still .descent .hero h1 .first-line:before,
+html.still .descent .hero h1 .first-line:after {
+  animation: none;
+}
+@keyframes flourish {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@media (max-width: 740px) {
+  html[data-cut='1'] body.descent .hero > p {
+    margin-top: 22px;
+  }
+  html[data-cut='1'] body.descent .after .crossroad .faq-answers {
+    margin-top: 22px;
+  }
+}
+html[data-cut='1'] .descent .hero h1 .first-line {
+  word-spacing: 0.037em;
+  letter-spacing: -0.059em;
+}
+html[data-cut='1'] .descent .hero h1 .second-line .unit:last-child:after {
+  bottom: -0.087em;
+  height: 0.18em;
+  opacity: 0.93;
+}
+html[data-cut='1'] .descent .lower .after .display {
+  word-spacing: 0.046em;
+  letter-spacing: -0.057em;
+}
+html[data-cut='1'] .descent .lower .after .display em {
+  margin-inline-start: 0.019em;
+  word-spacing: 0.019em;
+}
+html[data-cut='1'] body.descent .after .meter .reading output {
+  letter-spacing: -0.055em;
+  word-spacing: 0.034em;
+}
+html[data-cut='1'] body.descent .after .crossroad .direction-post .way button {
+  word-spacing: 0.035em;
+  letter-spacing: -0.03em;
+}
+html[data-cut='1'] body.descent .after .faq-answers h3 {
+  word-spacing: 0.02em;
+}
+body.descent .after .route .rail-info > div:first-child:before {
+  background: radial-gradient(ellipse at 48% 48%, #fff 21%, #ffffffeb 38%, #ffffffa8 50%, transparent 73%);
+}
+body.descent .direction-post:after {
+  content: '';
+  position: absolute;
+  z-index: -4;
+  pointer-events: none;
+  inset: auto -83% -25% -106%;
+  height: 35%;
+  background: radial-gradient(ellipse at 48% 40%, white 4%, #fffc 37%, transparent 70%);
+}
+body.descent .mount-rig:after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  bottom: -5%;
+  left: 33%;
+  right: -21%;
+  height: 38%;
+  background: radial-gradient(ellipse at 67% 48%, #fffc 12%, #fff9 47%, transparent 70%);
+}
+.descent .pan-window .relief {
+  z-index: 1;
+}
+.descent .topography .engraving {
+  mask-image: linear-gradient(transparent 23%, black 31%);
+}
+.descent .topography .forepass {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 31%;
+  overflow: hidden;
+  will-change: transform;
+  transform-origin: 50% 96%;
+  mask-image: linear-gradient(transparent, #000 4.52%, #000 75%, transparent);
+}
+.descent .topography .forepass .ridge-line {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: var(--span-height);
+  object-fit: fill;
+}
+@media (prefers-reduced-motion: reduce) {
+  .descent .topography .forepass {
+    display: none;
+  }
+  .descent .topography .engraving {
+    mask-image: linear-gradient(transparent, black 1.4%);
+  }
+}
+
+/* terrain */
+/* The printed version shares the long mountain illustration. All elevations
+   are measured in the document, with no fixed or sticky layers. */
+html[data-hills='still'] body.descent .scenery .pan-window {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  height: 100%;
+  width: 100%;
+}
+html[data-hills='still'] body.descent .scenery .topography {
+  position: absolute;
+  top: var(--summit-top);
+  bottom: 0;
+  height: auto;
+  transform: none !important;
+  will-change: auto;
+}
+html[data-hills='still'] .descent .scenery .engraving {
+  mask-image: linear-gradient(transparent, #000 1.4%);
+}
+html[data-hills='still'] .descent :is(.relief, .weather, .scenery .snow-air, .scenery .forepass) {
+  display: none;
+}
+html[data-hills='still']
+  .descent
+  :is(.lift-haze, .mount-rig, .direction-post, .approach, .far-edge, .first-land .lift, .overlook, .flock) {
+  transform: none !important;
+  will-change: auto;
+}
+html[data-hills='still'] .descent .after .route .valley {
+  transform: translateX(-50%) !important;
+  will-change: auto;
+}
+html[data-hills='still'] .descent .flock path,
+html[data-hills='still'] .descent .snow-air i {
+  animation: none;
+}
+.descent .scenery .lower-print {
+  display: none;
+}
+body.descent .logo > svg {
+  display: block;
+  overflow: visible;
+}
+body.descent .nav .logo {
+  width: clamp(164px, 12.9vw, 190px);
+  display: flex;
+  align-items: center;
+  height: 48px;
+}
+body.descent .foot .logo {
+  width: 151px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+}
+body.descent .foot .logo > svg {
+  height: auto;
+}
+@media (max-width: 1100px) {
+  body.descent .nav .logo {
+    width: 152px;
+  }
+}
+@media (max-width: 850px) {
+  body.descent .nav .logo {
+    width: 142px;
+  }
+}
+@media (max-width: 740px) {
+  body.descent .nav .logo {
+    width: clamp(122px, 38.8vw, 160px);
+  }
+  body.descent .foot .logo {
+    width: 133px;
+  }
+  html[data-hills='still'] .descent .scenery .topography {
+    width: 100%;
+    left: 0;
+  }
+  html[data-hills='still'] .descent .scenery .topography .engraving {
+    width: 174%;
+    left: -33%;
+    height: 100%;
+    max-width: none;
+    mask-image: linear-gradient(transparent 15%, #000 27%, #000 76%, transparent 89%);
+  }
+  html[data-hills='still'] .descent .scenery .topography .forepass {
+    display: block;
+    left: -4%;
+    width: 108%;
+    height: 31%;
+    will-change: auto;
+    transform: none !important;
+    mask-image: linear-gradient(transparent, #000 4%, #000 55%, transparent 94%);
+  }
+  html[data-hills='still'] .descent .scenery .topography .ridge-line {
+    width: 100%;
+    height: 188%;
+    object-fit: fill;
+  }
+  html[data-hills='still'] .descent .scenery .topography .lower-print {
+    display: block;
+    position: absolute;
+    inset: auto auto 0 -24%;
+    width: 152%;
+    height: 56%;
+    max-width: none;
+    object-fit: fill;
+    mask-image: linear-gradient(transparent 59%, #000 75%);
+  }
+}
+@media (min-width: 741px) and (max-width: 1060px) {
+  html[data-hills='still'] .descent .scenery .topography {
+    width: 110%;
+    left: -5%;
+  }
+}

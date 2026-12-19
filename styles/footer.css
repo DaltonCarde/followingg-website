@@ -1,0 +1,238 @@
+/* footer */
+
+/* Keep the page height and the continuous background. The sign sits in front of the distant slopes. */
+html[data-landing]:not([data-landing='0']) #questions {
+  z-index: 1;
+}
+html[data-landing] #end .horizon {
+  display: none;
+}
+html[data-landing]:not([data-landing='0']) #end {
+  --head-space: clamp(64px, 5vw, 100px);
+  --tail-space: min(clamp(206px, 18.35vw, 344px), var(--valley-floor) - 151px);
+  --to-middle: clamp(0px, (var(--tail-space) - var(--head-space)) / 2, 124px);
+  --shift: calc(var(--to-middle) * var(--amount));
+}
+html[data-landing='2'] #end {
+  --amount: 0.8;
+}
+html[data-landing]:not([data-landing='0']) #end .goal,
+html[data-landing]:not([data-landing='0']) #end .foot {
+  translate: 0 var(--shift);
+}
+html[data-landing]:not([data-landing='0']) #end .flock {
+  top: 12%;
+  right: 25%;
+  width: 8%;
+}
+html[data-landing]:is([data-landing='1'], [data-landing='2']) #end .foot:before {
+  top: -47px;
+}
+@media (min-width: 741px) {
+  html:is([data-landing='2'], [data-landing='3']) #end .platform-end:before {
+    content: '';
+    position: absolute;
+    z-index: -3;
+    pointer-events: none;
+    top: max(-35vw, -74%);
+    height: min(64vw, 128%);
+    left: 0;
+    right: 0;
+    background: radial-gradient(ellipse 15% 44% at 9% 50%, #fffe 12%, #fffa 44%, transparent 99%);
+  }
+}
+html[data-landing]:not([data-landing='0']) #end .horizon {
+  display: block;
+  position: absolute;
+  inset: -37% 0 0;
+  pointer-events: none;
+  z-index: -2;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 34% 48% at 4% 42%, #fff 12%, #ffffffd9 46%, #fff0 89%),
+    linear-gradient(transparent 20%, #fffe 44%, #fff 52%);
+  mask-image: linear-gradient(transparent, #0004 6%, #000d 17%, black 30%);
+}
+#end .horizon > * {
+  display: none;
+  position: absolute;
+  max-width: none;
+  user-select: none;
+  left: 0;
+  width: 100%;
+  height: auto;
+  bottom: 0;
+}
+html[data-landing]:not([data-landing='0']) #end .approach,
+html[data-landing]:not([data-landing='0']) #end .far-edge {
+  mask-image: linear-gradient(90deg, #000 8%, #000c 24%, transparent 48%);
+  opacity: 1;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+}
+html[data-landing]:not([data-landing='0']) #end .far-edge {
+  mask-image: linear-gradient(270deg, #000 11%, #000c 25%, transparent 54%);
+  left: auto;
+  right: 0;
+}
+
+/* Firline. Two unequal groups of spruce frame the existing valley. */
+
+/* Open Pass. A broad saddle in the sky above a snowy trail. */
+html[data-landing='2'] #end .side-peaks {
+  display: block;
+  bottom: 4%;
+  height: 66%;
+  opacity: 0.83;
+  mask-image: linear-gradient(transparent, #000 7%, #000 28%, #000c 60%, transparent 96%);
+}
+html[data-landing='2'] #end .crossing {
+  display: block;
+  height: 58%;
+  bottom: -5%;
+  mask-image: linear-gradient(transparent 4%, #000 28%), linear-gradient(90deg, transparent 13%, #000 30%);
+  mask-composite: intersect;
+}
+html[data-landing='2'] #top #end .approach {
+  display: none;
+}
+html[data-landing='2'] #top #end .far-edge {
+  scale: -1 1;
+  width: 87%;
+  max-height: 66%;
+  left: -1%;
+  bottom: -2.2vw;
+  mask-image: linear-gradient(270deg, #000 15%, #000c 25%, transparent 49%);
+}
+html[data-landing='2'] #top #end .flock {
+  top: 10%;
+  right: 25%;
+  width: 7%;
+}
+
+/* High Valley. The river runs down the central axis of the type. */
+
+@media (max-width: 740px) {
+  html[data-landing]:not([data-landing='0']) #end {
+    --head-space: 46px;
+    --tail-space: min(max(45vw, 159px), var(--valley-floor) - 142px);
+    --to-middle: max(0px, (var(--tail-space) - var(--head-space)) / 2);
+    --tuck: clamp(0px, (var(--valley-floor) - var(--tail-space) - 166px) / 2, 44px);
+  }
+  html[data-landing]:not([data-landing='0']) #end .goal {
+    translate: 0 calc(var(--shift) + var(--tuck));
+  }
+  html[data-landing]:not([data-landing='0']) #end .foot {
+    translate: 0 calc(var(--shift) - var(--tuck));
+  }
+  html[data-landing]:not([data-landing='0']) #end .horizon {
+    inset: -8% 0 0;
+  }
+  html[data-landing='2'] #top #end .far-edge {
+    width: 119%;
+    left: -3%;
+  }
+  html[data-landing='2'] #end .side-peaks {
+    height: min(52vw, 43%);
+    bottom: 22%;
+  }
+  html[data-landing='2'] #end .crossing {
+    height: min(50vw, 42%);
+    bottom: -3%;
+  }
+  html[data-landing='2'] #end .goal:before {
+    inset: -78% -31% -55%;
+  }
+  html[data-landing='2'] #end .foot:before {
+    inset: -42px -29% -59px;
+  }
+}
+
+/* pass */
+
+/* Keep the Open Pass artwork, with High Valley's vertical alignment and phone spacing. */
+html[data-glide='after'] #top #end {
+  --amount: 1;
+}
+html[data-glide='after'] #top #end .platform-end:before {
+  display: none;
+}
+html[data-glide='after'] #top #end .flock {
+  right: 28%;
+  top: 14%;
+  width: 7%;
+}
+
+/* Continue the rocky slopes into the foreground. Each layer shares the same snow line. */
+html[data-glide='after'] #top #end .horizon {
+  overflow: visible;
+  mask-image: none;
+  background: linear-gradient(transparent 10%, #fffffff2 30%, #fff 48%);
+}
+html[data-glide='after'] #top #end .pass-wall {
+  display: block;
+  bottom: 22%;
+  height: 90%;
+  object-fit: cover;
+  object-position: 50% 29.9%;
+  opacity: 0.88;
+  mask-image:
+    linear-gradient(transparent 2%, #0002 18%, #000e 33%, #000 43%, transparent 73%),
+    linear-gradient(90deg, #000 9%, #0004 33%, transparent 46%, #0003 62%, #000d 95%);
+  mask-composite: intersect;
+}
+html[data-glide='after'] #top #end .side-peaks {
+  height: 70%;
+  bottom: 4%;
+  opacity: 0.88;
+  mix-blend-mode: multiply;
+  mask-image: linear-gradient(transparent, #000a 9%, #000 23%, #000c 59%, transparent 96%);
+}
+@media (min-width: 741px) {
+  /* Follow the original print as it scales, clearing only the old foreground pine. */
+  html[data-glide='after'] #top .scenery .topography .engraving {
+    mask-image:
+      linear-gradient(transparent, #000 1.4%),
+      radial-gradient(ellipse 10.7% 8.3% at 11.2% 81%, transparent 58%, #0003 72%, #000 95%);
+    mask-composite: intersect;
+  }
+}
+@media (min-width: 741px) and (max-width: 1060px) {
+  html[data-glide='after'] #top #end .pass-wall {
+    object-position: 50% 28%;
+  }
+  html[data-glide='after'] #top #end .goal:before {
+    inset: -74% -14% -66%;
+  }
+}
+@media (max-width: 740px) {
+  html[data-glide='after'] #top #end .horizon {
+    background: linear-gradient(transparent 16%, #fff 63%);
+    overflow: hidden;
+  }
+  html[data-glide='after'] #top #end .pass-wall {
+    height: 72%;
+    object-position: 50% 28%;
+    opacity: 0.46;
+  }
+  html[data-glide='after'] #top #end .side-peaks {
+    height: min(77vw, 57%);
+    bottom: 19%;
+    opacity: 0.83;
+  }
+  html[data-glide='after'] #top #end .goal:before {
+    inset: -49% -17% -49%;
+    --snow: #fff 54%, #fffffffa 63%, #ffffffe0 73%, #ffffff94 84%, transparent;
+  }
+  html[data-glide='after'] #top #end .flock {
+    right: 23%;
+    top: 14%;
+    width: 10%;
+  }
+}
+
+/* pricing */
+.after .peakview:before {
+  background-image: none;
+}

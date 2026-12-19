@@ -1,0 +1,1179 @@
+/* Cloudline sky above the gondolas */
+.scenic-air.cerulean {
+  --plume: url('../assets/images/cloudline.png');
+}
+/* gondolas */
+/* Place the cable, rollers and the two cabins in the same coordinate
+   system as the lead preview. They are printed after the table. */
+body.descent .mountain #demo {
+  position: relative;
+  isolation: isolate;
+}
+body.descent .mountain #demo .first-land {
+  --drop: 15.4vw;
+  position: absolute;
+  left: 50%;
+  top: calc(-1 * var(--drop));
+  width: 100vw;
+  transform: translateX(-50%);
+  height: 33.75vw;
+  opacity: 1;
+  pointer-events: none;
+  z-index: -1;
+}
+body.descent .mountain #demo .list-app {
+  position: relative;
+  z-index: 1;
+  opacity: 1;
+}
+body.descent .mountain #demo .lift {
+  top: 0;
+  height: 100%;
+  width: 100%;
+  overflow: visible;
+}
+body.descent .mountain #demo .lift .aerial {
+  display: block;
+  opacity: 1;
+  filter: none;
+  overflow: visible;
+}
+body.descent .mountain #demo .lift .aerial:not([data-drawn]) {
+  visibility: hidden;
+}
+body.descent .aerial .lift-cable path {
+  opacity: 0.91;
+}
+body.descent .aerial .cab {
+  shape-rendering: geometricPrecision;
+}
+body.descent .mountain #demo .first-land .flock {
+  top: -10%;
+  width: 8.4%;
+  left: 73%;
+  opacity: 0.75;
+}
+@media (min-width: 1640px) {
+  body.descent .mountain #demo .first-land {
+    --drop: 15.4vw;
+  }
+}
+@media (min-width: 741px) and (max-width: 1100px) {
+  body.descent .mountain #demo .first-land {
+    --drop: 16vw;
+  }
+}
+@media (max-width: 740px) {
+  body.descent .mountain #demo .first-land {
+    --drop: 29vw;
+    height: 36.364vw;
+  }
+  body.descent .aerial .lift-cable .support {
+    stroke-width: 0.89;
+    transform: translateY(-2.8px);
+  }
+  body.descent .mountain #demo .first-land .flock {
+    top: 9%;
+    width: 14%;
+    left: 60%;
+  }
+}
+body.descent main {
+  isolation: isolate;
+}
+.upper-pass,
+.upper-pass *,
+.altitude {
+  pointer-events: none;
+  user-select: none;
+}
+.upper-pass {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: clamp(490px, 41vw, 770px);
+  z-index: -2;
+  mix-blend-mode: multiply;
+  overflow: hidden;
+}
+.high-sky {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 36% 75% at 50% 66%, #fff 6%, #fff9 53%, transparent 100%),
+    linear-gradient(#e4f0ff 0%, #f4f9ff 55%, #fff 88%);
+  mask-image: linear-gradient(#000 30%, transparent 87%);
+}
+.upper-pass .outlying {
+  position: absolute;
+  left: 0;
+  top: clamp(88px, 8.2vw, 172px);
+  width: 100%;
+  height: auto;
+  max-width: none;
+  opacity: 0.46;
+  mask-image:
+    linear-gradient(black 0%, black 25%, #0007 39%, transparent 61%),
+    linear-gradient(90deg, black 0%, #000d 17%, transparent 29%, transparent 71%, #000d 83%, black 100%);
+  mask-composite: intersect;
+}
+.upper-pass .etch {
+  position: absolute;
+  width: 42%;
+  opacity: 0.46;
+  mask-image: linear-gradient(90deg, black 12%, transparent 82%);
+}
+.etch-a {
+  left: -2%;
+  top: 6%;
+}
+.etch-b {
+  right: -7%;
+  top: 16%;
+  transform: scaleX(-1);
+}
+.dawn {
+  display: block;
+  position: absolute;
+  width: 16.8%;
+  top: calc(32% - 7.5vw);
+  right: 9.3%;
+  opacity: 0.8;
+}
+.altitude {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: clamp(94px, 8.14vw, 130px);
+  width: clamp(122px, 11vw, 176px);
+  height: auto;
+  z-index: 1;
+}
+html[data-sky='plain'] :is(.upper-pass, .altitude) {
+  display: none;
+}
+@media (min-width: 1840px) {
+  .dawn {
+    top: 60px;
+    width: 280px;
+    right: 10%;
+  }
+}
+@media (max-width: 1030px) {
+  .upper-pass .outlying {
+    top: 94px;
+    opacity: 0.43;
+    height: 40vw;
+  }
+  .dawn {
+    top: calc(153px - 8.2vw);
+    width: 17.7%;
+    right: 6%;
+  }
+  .altitude {
+    top: 94px;
+    width: 116px;
+  }
+}
+@media (max-width: 740px) {
+  .upper-pass {
+    height: 520px;
+  }
+  .upper-pass .outlying {
+    width: 132%;
+    max-width: none;
+    height: 360px;
+    left: -16%;
+    top: 166px;
+    opacity: 0.38;
+    mask-image:
+      linear-gradient(black 29%, #0008 47%, transparent 66%),
+      linear-gradient(90deg, black 9%, #000a 15%, transparent 26%, transparent 74%, #000a 85%, black 91%);
+    mask-composite: intersect;
+  }
+  .dawn {
+    top: 52px;
+    width: min(25%, 124px);
+    right: 1.3%;
+    opacity: 0.47;
+  }
+  .upper-pass .etch {
+    top: 13%;
+    width: 68%;
+  }
+  .altitude {
+    top: 84px;
+    width: 101px;
+  }
+  .high-sky {
+    background: linear-gradient(#deedff, #f3f8ff 35%, white 83%);
+  }
+}
+@media (max-width: 380px) {
+  .altitude {
+    top: 80px;
+    width: 86px;
+  }
+}
+/* Preserve Editorial's pairing and give the smaller text a little air. */
+body.descent .hero .first-line {
+  word-spacing: 0.065em;
+}
+html[data-cut='1'] body.descent .hero h1 .first-line {
+  word-spacing: 0.071em;
+  letter-spacing: -0.056em;
+}
+html[data-cut='1'] body.descent .hero h1 .second-line .unit:first-child {
+  margin-right: 0.035em;
+}
+html[data-cut='1'] body.descent .hero > p {
+  color: #253c60;
+  font-weight: 490;
+  letter-spacing: -0.006em;
+}
+html[data-cut='1']
+  body.descent
+  .after
+  :is(.tales p.copy, .cost-intro, .faq-answers article p, .rate-note small, .ends, .pricepart p) {
+  color: #213a60;
+  font-weight: 465;
+  letter-spacing: -0.005em;
+  line-height: 1.53;
+}
+body.descent .after .stops [aria-pressed='false']:not(:hover) {
+  color: #2c4671;
+}
+body.descent
+  .list-app
+  :is(
+    .tablefoot,
+    .gridhead,
+    .account small,
+    .mininote,
+    .approute button:not([aria-pressed='true']),
+    .tabs button[aria-selected='false']
+  ) {
+  color: #314969;
+}
+body.descent .list-app :is(.row.lead, .row.lead .cell) {
+  font-weight: 476;
+}
+body.descent .list-app .find input::placeholder {
+  color: #3e536e;
+  opacity: 1;
+}
+body.descent .after :is(.reading label, .reading > div, .ends) {
+  color: #314865;
+}
+body.descent .after .faq-answers article h3 {
+  line-height: 1.24;
+}
+body.descent .after .help-title:before {
+  background: radial-gradient(ellipse, #fff 29%, #ffffffed 47%, #ffffff8a 59%, transparent 72%);
+}
+body.descent .after .route .rail-info > div:first-child:before {
+  background: radial-gradient(ellipse at 48% 48%, white 23%, #fffffffa 43%, #fffb 56%, transparent 74%);
+}
+body.descent :is(button, a, input):focus-visible {
+  outline: 3px solid #1244cc;
+  outline-offset: 4px;
+}
+@media (min-width: 960px) {
+  body.descent .list-app .gridhead span,
+  body.descent .list-app .mininote,
+  body.descent .list-app .tablefoot {
+    font-size: 14px;
+  }
+}
+@media (max-width: 740px) {
+  html[data-cut='1'] body.descent .hero > p {
+    font-size: clamp(16px, 4.25vw, 18px);
+    line-height: 1.53;
+  }
+  body.descent .after .rate-note :is(small, .go),
+  body.descent .after .reading label,
+  body.descent .after .reading div,
+  body.descent .after .ends {
+    font-size: 14px;
+  }
+  body.descent .list-app .row.lead small {
+    font-size: 14px;
+    line-height: 1.38;
+  }
+  body.descent .list-app .appmain small {
+    font-size: 13px;
+    color: #304867;
+  }
+  body.descent .foot div a {
+    font-size: 14px;
+  }
+}
+
+.upper-pass .outlying {
+  mask-image:
+    linear-gradient(transparent 0, black 4.5%, black 26%, #0007 40%, transparent 64%),
+    linear-gradient(90deg, black 0%, #000d 17%, transparent 29%, transparent 71%, #000d 83%, black 100%);
+  mask-composite: intersect;
+}
+.upper-pass .etch-a {
+  top: 14%;
+  opacity: 0.31;
+}
+.upper-pass .etch-b {
+  opacity: 0.28;
+}
+body.descent .mountain #demo .first-land .flock {
+  left: 76%;
+  width: 7.2%;
+  top: -6%;
+}
+body.descent .mountain .appmain small .sample-short {
+  display: none;
+}
+body.descent .list-app .tabs button[aria-pressed='false'] {
+  color: #2b415d;
+}
+body.descent .list-app .tabs button[aria-pressed='true'],
+body.descent .list-app .approute button[aria-pressed='true'] {
+  color: #114ad1;
+}
+body.descent .list-app .total {
+  color: #1144ba;
+}
+@media (min-width: 1640px) {
+  .upper-pass .outlying {
+    top: 122px;
+    max-height: 734px;
+  }
+  .altitude {
+    top: 115px;
+  }
+}
+@media (min-width: 741px) and (max-width: 1140px) {
+  body.descent .mountain #demo .first-land .flock {
+    left: 82%;
+    top: 0;
+  }
+  .upper-pass .outlying {
+    height: 52vw;
+  }
+}
+@media (max-width: 740px) {
+  .upper-pass .outlying {
+    top: 183px;
+    left: -7%;
+    width: 114%;
+    height: 369px;
+    opacity: 0.45;
+    mask-image:
+      linear-gradient(transparent, black 6%, black 33%, transparent 74%),
+      linear-gradient(90deg, black 5%, #000a 12%, transparent 22%, transparent 78%, #000a 88%, black 95%);
+  }
+  .dawn {
+    top: 61px;
+    right: 0.7%;
+    width: min(23%, 114px);
+    opacity: 0.43;
+  }
+  body.descent .mountain #demo .first-land .flock {
+    top: 13%;
+    width: 13%;
+    left: 59%;
+  }
+  body.descent .after .rate-note,
+  .descent .appmain small {
+    line-height: 1.42;
+  }
+  .upper-pass .etch-a,
+  .upper-pass .etch-b {
+    top: 17%;
+  }
+}
+@media (max-width: 425px) {
+  body.descent .mountain .appmain small .sample-short {
+    display: inline;
+  }
+  body.descent .mountain .appmain small .sample-full {
+    display: none;
+  }
+  body.descent .mountain #demo .appmain .indentity small:after {
+    display: none;
+  }
+  body.descent .mountain #demo .appmain .indentity small {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  body.descent .mountain #demo .appmain .indentity {
+    gap: 7px;
+  }
+}
+@media (max-width: 370px) {
+  body.descent .mountain #demo .appmain .indentity .nova {
+    display: none;
+  }
+  body.descent .hero .buttons {
+    gap: 12px;
+  }
+  body.descent .mountain #demo .appmain .indentity small {
+    gap: 4px;
+  }
+}
+
+/* sky */
+/* Each scene is a still illustration behind the existing masthead, upper
+   mountain print and type. Switches never change the height of the site. */
+.scenic-air {
+  display: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+.scenic-air svg {
+  display: block;
+  position: absolute;
+  height: auto;
+  max-width: none;
+}
+html:not([data-sky='alpine']) .upper-pass :is(.dawn, .etch, .high-sky) {
+  display: none;
+}
+html[data-sky='cloud'] .cerulean {
+  display: block;
+}
+html:not([data-sky='alpine']) .upper-pass .outlying {
+  mask-image:
+    linear-gradient(transparent 0, #000 5%, #000 25%, #0008 38%, transparent 66%),
+    linear-gradient(90deg, #000 0%, #000e 15%, transparent 29%, transparent 71%, #000e 85%, #000 100%);
+  mask-composite: intersect;
+}
+html:not([data-sky='alpine']) .upper-pass {
+  --upper: clamp(330px, 27vw, 515px);
+  --drift: clamp(120px, 10vw, 190px);
+}
+/* Cloudline */
+.cerulean {
+  background: linear-gradient(180deg, #eef7ff 0%, #d8edfc 17%, #fff 72%);
+}
+.cerulean .sky-window {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 46% 44% at 51% 15%, #f5fbff91, #ffffff00),
+    linear-gradient(#caeaff 0%, #a4d4f6 22%, #d7ecff 56%, #f7fbff 80%, #fff 100%);
+  mask-image: linear-gradient(black, black 35%, #0002 78%, transparent 100%);
+}
+.cloud-scroll {
+  position: absolute;
+  top: 0;
+  height: var(--upper);
+  width: 100%;
+  left: 0;
+  background-image: var(--plume);
+  background-size: 159% 162%;
+  background-position: left bottom;
+  background-repeat: no-repeat;
+  mask-image:
+    linear-gradient(transparent 13%, black 31%, black 74%, transparent 100%),
+    linear-gradient(90deg, #000 4%, #000 21%, transparent 45%);
+  mask-composite: intersect;
+  filter: hue-rotate(13deg) saturate(1.19) contrast(1.075);
+  opacity: 0.99;
+}
+.cloud-east {
+  background-position: right bottom;
+  background-size: 170% 171%;
+  mask-image:
+    linear-gradient(transparent 11%, black 27%, #000 70%, transparent 100%),
+    linear-gradient(270deg, #000 1%, #000 20%, transparent 45%);
+  height: calc(var(--upper) * 0.86);
+}
+.cerulean::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 40% 70% at 50% 67%, white 39%, #fffd 62%, #fffa 75%, #fff0 98%),
+    linear-gradient(#fff3, #fffc 91%);
+  pointer-events: none;
+}
+html[data-sky='cloud'] .upper-pass .outlying {
+  top: calc(var(--drift) + 34px);
+  opacity: 0.57;
+  mix-blend-mode: multiply;
+}
+.swifts {
+  width: min(15.5vw, 264px);
+  right: 10.6%;
+  top: clamp(99px, 8.3vw, 169px);
+  color: #26549a;
+  opacity: 0.99;
+  z-index: 2;
+}
+html[data-sky='cloud'] body.descent .mountain #demo .first-land .flock {
+  visibility: hidden;
+}
+/* First Light */
+/* Blue Hour */
+@media (min-width: 1760px) {
+  html:not([data-sky='alpine']) .upper-pass {
+    --drift: 161px;
+    --upper: 475px;
+  }
+  .swifts {
+    top: 111px;
+  }
+}
+@media (max-width: 1060px) {
+  html:not([data-sky='alpine']) .upper-pass {
+    --drift: 119px;
+    --upper: 306px;
+  }
+  .swifts {
+    right: 8%;
+    width: 17%;
+  }
+}
+@media (max-width: 740px) {
+  html:not([data-sky='alpine']) .upper-pass {
+    --upper: 253px;
+    --drift: 184px;
+    height: 500px;
+  }
+  html:not([data-sky='alpine']) .upper-pass .outlying {
+    top: 181px;
+    opacity: 0.51;
+    mask-image:
+      linear-gradient(transparent, #000 8%, #000 41%, transparent 72%),
+      linear-gradient(90deg, black 6%, #000a 13%, transparent 23%, transparent 77%, #000a 87%, black 94%);
+  }
+  .cerulean::after {
+    background:
+      radial-gradient(ellipse 56% 40% at 50% 48%, #fff 39%, #fffe 71%, transparent 97%),
+      linear-gradient(#fff5, #fff0 23%, #fffa 64%, #fff 90%);
+  }
+  .cloud-scroll {
+    background-size: 177% 145%;
+    mask-image:
+      linear-gradient(transparent 21%, black 35%, black 71%, transparent),
+      linear-gradient(90deg, black 14%, transparent 39%);
+  }
+  .cloud-east {
+    background-size: 172% 149%;
+    mask-image:
+      linear-gradient(transparent 22%, black 34%, black 71%, transparent),
+      linear-gradient(-90deg, black 14%, transparent 36%);
+  }
+  .swifts {
+    width: min(23%, 141px);
+    right: 5%;
+    top: 78px;
+  }
+}
+@media (max-width: 375px) {
+  .swifts {
+    top: 74px;
+  }
+}
+
+/* Break the ink around the words, keeping the view continuous at the edges. */
+html[data-paper='clear'] body.descent .after .route .rail-info > div:first-child:before,
+html[data-paper='clear'] body.descent .after .route .rail-info > .stops:after,
+html[data-paper='clear'] body.descent .after .summit .faretools:after,
+html[data-paper='clear'] body.descent .after .junction .crossroad .help-title:before,
+html[data-paper='clear'] body.descent .after .aloft .goal:before,
+html[data-paper='clear'] body.descent .after .aloft .foot:before {
+  --snow: #fff 56%, #fffffffa 63%, #ffffffe0 71%, #ffffff94 79%, #ffffff3b 88%, #ffffff0b 96%, #fff0 100%;
+  --deep: #fff 61%, #fffffff7 69%, #ffffffd1 76%, #ffffff73 83%, #ffffff21 92%, #fff0 100%;
+  pointer-events: none;
+  position: absolute;
+  content: '';
+  display: block;
+  opacity: 1;
+  box-shadow: none;
+  border-radius: 0;
+  z-index: -1;
+  filter: none;
+  background: radial-gradient(ellipse closest-side, var(--snow));
+}
+html[data-paper='clear'] body.descent .after .route .rail-info > div:first-child:before {
+  inset: -69% -28% -48% -43%;
+  background: radial-gradient(ellipse closest-side, var(--deep));
+}
+html[data-paper='clear'] body.descent .after .route .rail-info > .stops:after {
+  inset: -65% -41% -59% -34%;
+  background: radial-gradient(ellipse closest-side, var(--deep));
+}
+html[data-paper='clear'] body.descent .after .summit .faretools:after {
+  inset: -33% -21% -35% -43%;
+  background:
+    radial-gradient(ellipse 48% 40% at 48% 40%, var(--deep)),
+    radial-gradient(ellipse 51% 35% at 49% 65%, var(--deep));
+}
+html[data-paper='clear'] body.descent .after .junction .crossroad .help-title:before {
+  inset: -45% -41% -42% -22%;
+  background:
+    radial-gradient(ellipse closest-side, var(--snow)), radial-gradient(ellipse 40% 50% at 40% 50%, var(--snow));
+}
+html[data-paper='clear'] body.descent .after .route .rail-info > div:first-child,
+html[data-paper='clear'] body.descent .after .route .rail-info > .stops {
+  isolation: auto;
+  z-index: auto;
+}
+html[data-paper='clear'] body.descent .after .route .rail-info {
+  isolation: isolate;
+}
+html[data-paper='clear'] body.descent .after .crossroad .help-title {
+  isolation: isolate;
+}
+html[data-paper='clear'] body.descent .after .route .stops,
+html[data-paper='clear'] body.descent .after .tales,
+html[data-paper='clear'] body.descent .after .faretools,
+html[data-paper='clear'] body.descent .after .faq-answers,
+html[data-paper='clear'] body.descent .after .foot {
+  text-shadow: none;
+}
+
+/* The last line sits in the clearing. The mark and the links share a centre. */
+/* Leave the heading on screen at the very bottom even in a short preview. */
+html[data-paper='clear'] body.descent .after .aloft {
+  --valley-floor: min(clamp(357px, 30vw, 540px), max(267px, 100svh - 245px));
+}
+html[data-paper='clear'] body.descent .after .aloft .platform-end {
+  padding-bottom: var(--valley-floor);
+}
+html[data-paper='clear'] body.descent .after .aloft .platform-end .goal h2.lettering {
+  --title: clamp(48px, 5.36vw, 84px);
+  line-height: 1.12;
+  white-space: nowrap;
+  text-shadow: none;
+}
+html[data-paper='clear'] body.descent .after .aloft .platform-end .goal h2 em {
+  margin-inline-start: 0.036em;
+}
+html[data-paper='clear'] body.descent .after .aloft .goal:before {
+  inset: -79% -3% -86%;
+}
+html[data-paper='clear'] body.descent .after .aloft .goal .finish {
+  margin-top: clamp(24px, 2vw, 35px);
+}
+html[data-paper='clear'] body.descent .after .aloft .foot {
+  width: max-content;
+  flex-flow: column nowrap;
+  gap: 10px;
+  align-items: center;
+  bottom: min(clamp(206px, 18.35vw, 344px), calc(var(--valley-floor) - 151px));
+  padding: 0;
+}
+html[data-paper='clear'] body.descent .after .aloft .foot:before {
+  inset: -60px -70% -106px;
+  background: radial-gradient(ellipse closest-side at 50% 50%, var(--snow));
+}
+html[data-paper='clear'] body.descent .after .aloft .foot .logo {
+  position: relative;
+  margin-inline: auto;
+  width: 166px;
+  height: 44px;
+}
+html[data-paper='clear'] body.descent .after .aloft .foot .logo::before,
+html[data-paper='clear'] body.descent .after .aloft .foot .logo::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 17px);
+  width: clamp(50px, 6.7vw, 115px);
+  height: 6px;
+  background:
+    radial-gradient(circle at calc(100% - 3px) 3px, #5378be 1.6px, transparent 1.9px),
+    linear-gradient(90deg, transparent, #6b8dd4) left center/calc(100% - 10px) 1px no-repeat;
+}
+html[data-paper='clear'] body.descent .after .aloft .foot .logo::after {
+  left: calc(100% + 17px);
+  right: auto;
+  transform: scaleX(-1);
+}
+html[data-paper='clear'] body.descent .after .aloft .foot > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(22px, 2.35vw, 39px);
+  margin: 0;
+}
+html[data-paper='clear'] body.descent .after .aloft .foot > div a:is(.follow, .up) {
+  color: #091f43;
+  font-size: 16px;
+  font-weight: 610;
+  line-height: 1.4;
+  letter-spacing: -0.014em;
+  padding: 0;
+  min-height: 44px;
+  gap: 6px;
+  text-shadow: none;
+}
+html[data-paper='clear'] body.descent .after .aloft .foot > div a:is(.follow, .up):is(:focus-visible, :hover) {
+  color: #0b45c7;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+html[data-paper='clear'] body.descent .after .aloft .foot > div a svg {
+  height: 15px;
+  width: 15px;
+}
+@media (max-width: 1060px) and (min-width: 741px) {
+  html[data-paper='clear'] body.descent .after .junction .crossroad .help-title:before {
+    inset: -42% -37% -41% -12%;
+  }
+  html[data-paper='clear'] body.descent .after .route .rail-info > div:first-child:before {
+    inset: -64% -34% -64% -41%;
+  }
+  html[data-paper='clear'] body.descent .after .aloft .goal:before {
+    inset: -85% -24% -78%;
+  }
+  html[data-paper='clear'] body.descent .after .aloft .foot:before {
+    inset: -54px -54% -92px;
+  }
+}
+@media (max-width: 740px) {
+  html[data-paper='clear'] body.descent .after .route .rail-info > div:first-child:before,
+  html[data-paper='clear'] body.descent .after .route .rail-info > .stops:after,
+  html[data-paper='clear'] body.descent .after .summit .faretools:after,
+  html[data-paper='clear'] body.descent .after .junction .crossroad .help-title:before {
+    inset: -76px -37% -71px;
+    background:
+      radial-gradient(ellipse 50% 39% at 50% 39%, var(--deep)),
+      radial-gradient(ellipse 50% 40% at 50% 60%, var(--deep));
+  }
+  html[data-paper='clear'] body.descent .after .route .rail-info > .stops:after {
+    bottom: -65px;
+  }
+  html[data-paper='clear'] body.descent .after .summit .faretools:after {
+    inset: -97px -35% -90px;
+  }
+  html[data-paper='clear'] body.descent .after .junction .crossroad .help-title:before {
+    inset: -36px -39% -83px;
+  }
+  html[data-paper='clear'] body.descent .after .aloft .goal:before {
+    inset: -82% -47% -84%;
+  }
+  html[data-paper='clear'] body.descent .after .aloft .platform-end .goal h2.lettering {
+    --title: min(10.1vw, 55px);
+    line-height: 1.15;
+  }
+  html[data-paper='clear'] body.descent .after .aloft {
+    --valley-floor: min(max(79vw, 318px), max(230px, 100svh - 200px));
+  }
+  html[data-paper='clear'] body.descent .after .aloft .platform-end {
+    padding-top: 46px;
+  }
+  html[data-paper='clear'] body.descent .after .aloft .goal .finish {
+    margin-top: 21px;
+  }
+  html[data-paper='clear'] body.descent .after .aloft .foot {
+    bottom: min(max(45vw, 159px), calc(var(--valley-floor) - 142px));
+    gap: 3px;
+    width: 96vw;
+    max-width: 96vw;
+  }
+  html[data-paper='clear'] body.descent .after .aloft .foot:before {
+    inset: -49px -33% -82px;
+  }
+  html[data-paper='clear'] body.descent .after .aloft .foot .logo {
+    width: 149px;
+  }
+  html[data-paper='clear'] body.descent .after .aloft .foot > div {
+    gap: clamp(14px, 4.65vw, 29px);
+  }
+  html[data-paper='clear'] body.descent .after .aloft .foot > div a:is(.follow, .up) {
+    font-size: 15px;
+    gap: 3px;
+  }
+  html[data-paper='clear'] body.descent .after .aloft .foot > div .follow svg.i {
+    display: none;
+  }
+}
+@media (max-width: 359px) {
+  html[data-paper='clear'] body.descent .after .aloft .foot > div {
+    gap: 13px;
+  }
+  html[data-paper='clear'] body.descent .after .aloft .foot > div a:is(.follow, .up) {
+    font-size: 14px;
+  }
+}
+
+/* clouds */
+/* The original Cloudline cloud plates in the ink colors of the first sky.
+   The high-sky layer is the actual Sky gradient, including its mobile cut. */
+html[data-tone='mix'][data-sky='cloud'] .upper-pass .high-sky {
+  display: block;
+}
+html[data-tone='mix'] .upper-pass .cerulean {
+  background: none;
+}
+html[data-tone='mix'] .cerulean .sky-window {
+  display: none;
+}
+html[data-tone='mix'] .cerulean .cloud-scroll {
+  filter: url(#iceplate);
+  opacity: 0.94;
+}
+html[data-tone='mix'] .cerulean:after {
+  background: radial-gradient(ellipse 40% 70% at 50% 67%, white 39%, #fffd 62%, #fffa 75%, #fff0 98%);
+}
+html[data-tone='mix'][data-sky='cloud'] .upper-pass .outlying {
+  opacity: 0.46;
+}
+html[data-tone='mix'] .swifts {
+  color: #416296;
+}
+@media (max-width: 740px) {
+  html[data-tone='mix'] .cerulean::after {
+    background: radial-gradient(ellipse 56% 40% at 50% 48%, #fff 39%, #fffe 71%, transparent 97%);
+  }
+}
+/* The title stays real text. Each plate sits on the original sweep of snow. */
+#end .close-scene {
+  display: contents;
+}
+html:not([data-ending='plain']) #end {
+  --size-print: min(73vw, 1060px);
+  --label-height: calc(var(--size-print) * 0.19);
+  --headroom: calc(143px + var(--label-height));
+  --valley-floor: min(clamp(357px, 30vw, 540px), max(208px, 100svh - var(--headroom)));
+}
+html:not([data-ending='plain']) #end .goal:before {
+  inset: -37% -5% -47%;
+  background: radial-gradient(
+    ellipse closest-side,
+    white 40%,
+    #fffffff8 54%,
+    #fffd 62%,
+    #ffffff88 75%,
+    #fff2 90%,
+    #fff0
+  );
+}
+html:not([data-ending='plain']) #end .close-scene {
+  position: relative;
+  display: block;
+  width: var(--size-print);
+  height: var(--label-height);
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  container-type: inline-size;
+  isolation: isolate;
+}
+html:not([data-ending='plain']) #end .close-scene .lettering {
+  position: absolute;
+  inset: 0;
+  line-height: 1;
+  margin: 0;
+  width: 100%;
+  display: block;
+  font-size: 7.3cqw;
+  overflow: visible;
+  letter-spacing: -0.064em;
+  text-align: left;
+  text-wrap: nowrap;
+  white-space: nowrap;
+}
+html:not([data-ending='plain']) #end .close-scene .lettering :is(.opening, em) {
+  position: absolute;
+  display: block;
+  line-height: 0.94;
+  white-space: nowrap;
+  margin: 0;
+  padding: 0;
+}
+html:not([data-ending='plain']) #end .close-scene h2 em {
+  letter-spacing: -0.054em;
+  font-weight: 433;
+  word-spacing: 0.02em;
+}
+html:not([data-ending='plain']) #end .goal .finish {
+  margin-top: clamp(11px, 1.1vw, 20px);
+}
+@media (max-width: 1080px) and (min-width: 741px) {
+  html:not([data-ending='plain']) #end {
+    --size-print: 84vw;
+  }
+  html:not([data-ending='plain']) #end .goal:before {
+    inset: -48% -23% -42%;
+  }
+}
+@media (max-width: 740px) {
+  html:not([data-ending='plain']) #end {
+    --size-print: min(95vw, 536px);
+    --label-height: calc(var(--size-print) * 0.448);
+    --headroom: calc(var(--label-height) + 126px);
+    --valley-floor: min(max(79vw, 318px), max(184px, 100svh - var(--headroom)));
+  }
+  html:not([data-ending='plain']) #end .platform-end {
+    padding-top: 47px;
+  }
+  html:not([data-ending='plain']) #end .platform-end > .flock {
+    top: 2%;
+    right: 10%;
+    left: auto;
+    width: 16%;
+  }
+  html:not([data-ending='plain']) #end .goal:before {
+    inset: -43% -43% -39%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes chimney {
+    0%,
+    100% {
+      opacity: 0.63;
+      transform: skewX(0);
+    }
+    45% {
+      opacity: 0.99;
+      transform: skewX(7deg) scaleY(1.04);
+    }
+  }
+  @keyframes powder {
+    0%,
+    100% {
+      opacity: 0.4;
+      transform: translate(-3px, -2px);
+    }
+    50% {
+      opacity: 1;
+      transform: translate(0, 0);
+    }
+  }
+  @keyframes first-rays {
+    0% {
+      transform: translateY(12px);
+      opacity: 0.35;
+    }
+    100% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+}
+@media (max-height: 570px) and (min-width: 741px) {
+  html:not([data-ending='plain']) #end {
+    --size-print: min(74vw, 138svh, 1000px);
+  }
+}
+
+/* spacing */
+html[data-paper='clear'][data-detail='on'] body.descent #how .rail-info > .stops::after {
+  inset: -60% -34% -54% -36%;
+  background:
+    radial-gradient(ellipse 23% 47% at 74% 50%, #fff4 12%, #ffffff31 48%, transparent),
+    radial-gradient(
+      ellipse 44% 50% at 42% 50%,
+      #fff 44%,
+      #fffffff2 59%,
+      #ffffffad 73%,
+      #ffffff52 84%,
+      #ffffff15 94%,
+      transparent
+    );
+}
+html[data-detail='on'] #how .stops button {
+  position: relative;
+}
+html[data-detail='on'] #how .stops button::after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  top: 50%;
+  right: calc(12px - 2.65em);
+  width: 5.3em;
+  height: 1.06em;
+  min-height: 74px;
+  transform: translateY(-50%);
+  background: radial-gradient(ellipse closest-side, #ffffffdf 5%, #ffffffad 27%, #fff5 53%, #fff0 100%);
+  opacity: 0;
+  transition: opacity 0.23s ease;
+}
+html[data-detail='on'] #how .stops button[aria-pressed='true']::after {
+  opacity: 1;
+}
+html[data-detail='on'] #how .stops button[aria-pressed='true'] svg {
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 0 3px white) drop-shadow(0 0 5px white);
+}
+html[data-detail='on'] #questions .direction-post .staff {
+  overflow: visible;
+}
+html[data-detail='on'] #questions .direction-post .snow-contact {
+  display: none;
+}
+html[data-detail='on'] #questions .direction-post .post-meadow {
+  transform: translate(-50%, -2.7%);
+  filter: contrast(1.025) saturate(1.06);
+}
+html[data-detail='on'] #questions .direction-post:after {
+  height: 45%;
+  background: radial-gradient(
+    ellipse 50% 48% at 47% 49%,
+    #fff 11%,
+    #ffffffe8 41%,
+    #fffa 62%,
+    #fff3 82%,
+    transparent 100%
+  );
+}
+@media (max-width: 740px) {
+  html[data-paper='clear'][data-detail='on'] body.descent #how .rail-info > .stops::after {
+    inset: -71px -36% -61px -37%;
+    background:
+      radial-gradient(ellipse 47% 51% at 51% 50%, #ffffff91 24%, #ffffff5c 56%, #fff1 84%, transparent),
+      radial-gradient(
+        ellipse 42% 49% at 40% 49%,
+        #fff 45%,
+        #fffffffa 56%,
+        #ffffffb5 70%,
+        #fff5 84%,
+        transparent 100%
+      );
+  }
+  html[data-detail='on'] #questions .direction-post .post-meadow {
+    transform: translate(-50%, -5%);
+  }
+}
+
+/* trail */
+
+/* Let the illustrated path and its exposed stone run under the sign. */
+#questions .incline {
+  display: none;
+}
+html[data-bank='fit'] #questions .direction-post .post-meadow,
+html[data-bank='fit'] #questions .direction-post::after {
+  display: none;
+}
+html[data-bank='fit'] #questions .direction-post::before {
+  inset: -14% -19% 1%;
+  background: radial-gradient(ellipse at 50% 47%, #fff 18%, #ffffffba 43%, transparent 70%);
+}
+html[data-bank='fit'] #questions .staff .footing {
+  transform: translate(55px, 0) skewY(15deg);
+  mask: url(#drift-local);
+}
+@media (min-width: 741px) {
+  html[data-bank='fit'] #questions .direction-post {
+    top: var(--ground-y, 0px);
+  }
+}
+/* On narrow screens the original trail is off to the left of the sign.
+   Place the same rock and path at the post, within the existing mist. */
+@media (max-width: 740px) {
+  html[data-bank='fit'] #questions .incline {
+    display: block;
+    position: absolute;
+    left: 50%;
+    bottom: -104px;
+    transform: translateX(-50%);
+    width: 100vw;
+    height: 410px;
+    pointer-events: none;
+    z-index: -5;
+    overflow: hidden;
+    mask-image:
+      linear-gradient(to bottom, transparent 5%, #000 52%, #000 72%, transparent 98%),
+      linear-gradient(90deg, #000 57%, transparent 96%);
+    mask-composite: intersect;
+  }
+  #questions .incline img {
+    display: block;
+    position: absolute;
+    left: 50%;
+    bottom: 128px;
+    width: 163.55vw;
+    max-width: none;
+    height: auto;
+    transform: translate(-30.57325%, 22.36645%);
+  }
+  #questions .incline {
+    background: linear-gradient(transparent, #fff 60%);
+  }
+}
+@media (min-width: 1750px) {
+  html[data-bank='fit'] #questions .staff .footing {
+    transform: translate(55px, 0) skewY(11deg);
+  }
+}
+
+/* lift */
+/* The tower and the treeline share the same point on the 1600 x 604 drawing. */
+#pricing .cliff,
+#pricing .socket {
+  display: none;
+}
+html[data-lift='fit'] #pricing {
+  --here: 62.0625%;
+  --toe: 75.49669%;
+  --rope-offset: 11%;
+}
+html[data-lift='fit'] #pricing .mount-rig {
+  top: var(--ridge-rise, 0px);
+  bottom: calc(0px - var(--ridge-rise, 0px));
+}
+html[data-lift='fit'] #pricing .wire-art {
+  transform: translateX(var(--rope-offset));
+}
+html[data-lift='fit'] #pricing :is(.lift-haze, .old-pad),
+html[data-lift='fit'] #pricing .mount-rig::after {
+  display: none;
+}
+html[data-lift='fit'] #pricing .socket {
+  display: inline;
+}
+html[data-lift='fit'] #pricing .terrace {
+  left: var(--here);
+  top: var(--toe);
+  width: 81%;
+  bottom: auto;
+  right: auto;
+  transform: translate(-48.65%, -71.75%) skewY(2.8deg);
+  transform-origin: 48.65% 71.75%;
+  mask-image:
+    linear-gradient(90deg, transparent 45%, #0007 49%, #000 53.4%),
+    linear-gradient(-14.5deg, transparent 24%, #0006 29%, #000 36%),
+    linear-gradient(0deg, transparent 6%, #000 28%, #000 92%, transparent);
+  mask-composite: intersect;
+}
+@media (max-width: 740px) {
+  html[data-lift='fit'] #pricing {
+    --here: 52.0625%;
+    --rope-offset: 1%;
+  }
+  html[data-lift='fit'] #pricing .cliff {
+    display: block;
+    position: absolute;
+    inset: -45% 0 -38%;
+    overflow: hidden;
+    mask-image:
+      linear-gradient(0deg, transparent 2%, #000 27%, #000 42%, transparent 70%),
+      linear-gradient(90deg, transparent 40%, #000 54%);
+    mask-composite: intersect;
+  }
+  html[data-lift='fit'] #pricing .mount-rig {
+    top: 0;
+    bottom: 0;
+  }
+  #pricing .cliff img {
+    position: absolute;
+    top: 65.845%;
+    left: var(--here);
+    width: 123%;
+    max-width: none;
+    height: auto;
+    transform: translate(-62.4%, -58.51%);
+  }
+  html[data-lift='fit'] #pricing .terrace {
+    width: 89%;
+    transform: translate(-48.65%, -71.75%) skewY(4.3deg);
+  }
+}
